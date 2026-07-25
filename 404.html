@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — AIOS</title>
+<meta name="description" content="Page not found.">
+<meta name="theme-color" content="#020408">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/aios-website/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Deliberately self-contained. GitHub Pages serves this file for a missing
+     path at ANY depth (/a/b/c), so a relative stylesheet href would 404 too.
+     Inlining the handful of rules this page needs means it can never render
+     unstyled, whatever URL the visitor arrived at. */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:  #020408;
+    --blue:   #1A6FFF;
+    --violet: #7B2FFF;
+    --text:   #F0F4FF;
+    --muted:  #8892AA;
+    --border: rgba(26,111,255,0.18);
+    --glow:   rgba(26,111,255,0.08);
+  }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  .notfound {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px;
+    gap: 24px;
+  }
+
+  .notfound-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--glow);
+  }
+
+  .notfound h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .notfound h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .notfound p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--black);
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(26,111,255,0.45); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    border: 1px solid rgba(240,244,255,0.2);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: rgba(240,244,255,0.5); background: rgba(240,244,255,0.05); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="notfound">
+  <span class="notfound-code">Error 404 · No route to host</span>
+  <h1>That page<br><em>never booted.</em></h1>
+  <p>The link you followed doesn't resolve to anything on this site. The Arbiter blocked it, so to speak.</p>
+  <div class="actions">
+    <a href="/aios-website/" class="btn-primary">Back to Home →</a>
+    <a href="/aios-website/development.html" class="btn-secondary">See Development</a>
+  </div>
+</div>
+
+</body>
+</html>

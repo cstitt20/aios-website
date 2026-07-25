@@ -4,88 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIOS — AI-Native OS for the Physical World</title>
+<meta name="description" content="AIOS is the first operating system built from the kernel up for the physical AI era. Intelligence compiled in, safety enforced below it. Running bare metal on Pi 5 + Hailo-10H.">
+<meta name="theme-color" content="#020408">
+<link rel="canonical" href="https://cstitt20.github.io/aios-website/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIOS">
+<meta property="og:title" content="AIOS — AI-Native OS for the Physical World">
+<meta property="og:description" content="The first operating system built from the kernel up for the physical AI era. Intelligence compiled in. Safety enforced below it. One OS. Any body.">
+<meta property="og:url" content="https://cstitt20.github.io/aios-website/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AIOS — AI-Native OS for the Physical World">
+<meta name="twitter:description" content="The first operating system built from the kernel up for the physical AI era. Intelligence compiled in. Safety enforced below it.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* ---- Page: home ---------------------------------------------------- */
 
-  :root {
-    --black:   #020408;
-    --navy:    #0A1628;
-    --blue:    #1A6FFF;
-    --violet:  #7B2FFF;
-    --text:    #F0F4FF;
-    --muted:   #8892AA;
-    --card:    #0D1E3A;
-    --border:  rgba(26,111,255,0.18);
-    --glow:    rgba(26,111,255,0.08);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 48px;
-    background: rgba(2,4,8,0.8);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  .nav-logo span { color: var(--blue); }
-
-  .nav-links {
-    display: flex;
-    gap: 36px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--blue); }
-
-  .nav-cta {
-    background: transparent;
-    border: 1px solid var(--blue);
-    color: var(--blue) !important;
-    padding: 8px 20px;
-    border-radius: 4px;
-    transition: background 0.2s !important;
-  }
-
-  .nav-cta:hover { background: rgba(26,111,255,0.1) !important; }
-
-  /* HERO */
   .hero {
     position: relative;
     min-height: 100vh;
@@ -135,6 +75,7 @@
     background: var(--blue);
     border-radius: 50%;
     animation: pulse 2s infinite;
+    flex-shrink: 0;
   }
 
   @keyframes pulse {
@@ -169,61 +110,8 @@
     line-height: 1.7;
   }
 
-  .hero-sub strong {
-    color: var(--text);
-    font-weight: 500;
-  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
 
-  .hero-actions {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--blue);
-    color: var(--black);
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-    letter-spacing: -0.01em;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 0 32px rgba(26,111,255,0.4);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    color: var(--text);
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
-    font-size: 15px;
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    border: 1px solid rgba(240,244,255,0.2);
-    transition: border-color 0.2s, background 0.2s;
-  }
-
-  .btn-secondary:hover {
-    border-color: rgba(240,244,255,0.5);
-    background: rgba(240,244,255,0.05);
-  }
-
-  /* LAYER LABELS */
   .layer-legend {
     position: relative;
     z-index: 2;
@@ -244,6 +132,8 @@
     color: var(--blue);
     letter-spacing: 0.05em;
   }
+
+  .layer-chip.arbiter { border-color: rgba(123,47,255,0.4); color: var(--violet); }
 
   /* STATS BAR */
   .stats-bar {
@@ -274,45 +164,7 @@
     margin-bottom: 6px;
   }
 
-  .stat-label {
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 0.03em;
-  }
-
-  /* SECTIONS */
-  section {
-    padding: 120px 48px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .section-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 20px;
-  }
-
-  .section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 4vw, 52px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin-bottom: 20px;
-  }
-
-  .section-body {
-    font-size: 18px;
-    color: var(--muted);
-    max-width: 600px;
-    line-height: 1.7;
-    margin-bottom: 64px;
-  }
+  .stat-label { font-size: 13px; color: var(--muted); letter-spacing: 0.03em; }
 
   /* PROBLEM / SOLUTION SPLIT */
   .two-col {
@@ -322,70 +174,36 @@
     align-items: start;
   }
 
-  .problem-block {
+  .problem-block,
+  .solution-block {
     padding: 40px;
-    border: 1px solid rgba(255,80,80,0.2);
     border-radius: 8px;
+  }
+
+  .problem-block {
+    border: 1px solid rgba(255,80,80,0.2);
     background: rgba(255,80,80,0.04);
   }
 
-  .problem-block h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #FF5050;
-    margin-bottom: 20px;
-  }
-
-  .problem-block p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-  }
-
-  .problem-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .problem-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 15px;
-    color: var(--muted);
-  }
-
-  .problem-list li::before {
-    content: '✗';
-    color: #FF5050;
-    font-size: 13px;
-    margin-top: 2px;
-    flex-shrink: 0;
-  }
-
   .solution-block {
-    padding: 40px;
     border: 1px solid var(--border);
-    border-radius: 8px;
     background: var(--glow);
   }
 
+  .problem-block h3,
   .solution-block h3 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--blue);
     margin-bottom: 20px;
   }
 
+  .problem-block h3 { color: var(--red); }
+  .solution-block h3 { color: var(--blue); }
+
+  .problem-block p,
   .solution-block p {
     color: var(--muted);
     font-size: 16px;
@@ -393,6 +211,7 @@
     margin-bottom: 20px;
   }
 
+  .problem-list,
   .solution-list {
     list-style: none;
     display: flex;
@@ -400,6 +219,7 @@
     gap: 10px;
   }
 
+  .problem-list li,
   .solution-list li {
     display: flex;
     align-items: flex-start;
@@ -408,8 +228,16 @@
     color: var(--muted);
   }
 
+  .problem-list li::before {
+    content: '\2717';
+    color: var(--red);
+    font-size: 13px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
   .solution-list li::before {
-    content: '✓';
+    content: '\2713';
     color: var(--blue);
     font-size: 13px;
     margin-top: 2px;
@@ -434,7 +262,6 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     transition: background 0.2s, border-color 0.2s;
-    cursor: default;
   }
 
   .arch-layer:hover {
@@ -456,10 +283,7 @@
     color: var(--text);
   }
 
-  .arch-layer-desc {
-    font-size: 14px;
-    color: var(--muted);
-  }
+  .arch-layer-desc { font-size: 14px; color: var(--muted); }
 
   .arch-layer-latency {
     font-family: 'JetBrains Mono', monospace;
@@ -480,7 +304,8 @@
     gap: 16px;
   }
 
-  .arbiter-bar .arch-layer-id { color: var(--violet); }
+  .arbiter-bar .arch-layer-id,
+  .arbiter-bar .arch-layer-name { color: var(--violet); }
   .arbiter-bar .arch-layer-desc { font-size: 13px; }
 
   /* MARKETS */
@@ -502,11 +327,7 @@
 
   .market-card:hover { background: rgba(26,111,255,0.05); }
 
-  .market-icon {
-    font-size: 28px;
-    margin-bottom: 16px;
-    display: block;
-  }
+  .market-icon { font-size: 28px; margin-bottom: 16px; display: block; }
 
   .market-card h3 {
     font-family: 'Space Grotesk', sans-serif;
@@ -536,7 +357,6 @@
     background: linear-gradient(135deg, rgba(123,47,255,0.08), rgba(26,111,255,0.05));
     border-top: 1px solid rgba(123,47,255,0.2);
     border-bottom: 1px solid rgba(123,47,255,0.2);
-    margin: 0 -48px;
   }
 
   .defense-inner {
@@ -573,18 +393,14 @@
     margin-bottom: 20px;
   }
 
-  .defense-inner p {
+  .defense-inner > div > p {
     color: var(--muted);
     font-size: 17px;
     line-height: 1.7;
     margin-bottom: 16px;
   }
 
-  .defense-specs {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .defense-specs { display: flex; flex-direction: column; gap: 12px; }
 
   .defense-spec {
     display: flex;
@@ -596,11 +412,7 @@
     background: rgba(123,47,255,0.05);
   }
 
-  .defense-spec-icon {
-    font-size: 18px;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
+  .defense-spec-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
 
   .defense-spec h4 {
     font-family: 'Space Grotesk', sans-serif;
@@ -656,7 +468,7 @@
     display: inline-block;
   }
 
-  /* TEAM / YC SECTION */
+  /* WHY NOW */
   .yc-section {
     text-align: center;
     padding: 120px 48px;
@@ -673,7 +485,7 @@
     margin-bottom: 24px;
   }
 
-  .yc-section p {
+  .yc-section > p {
     font-size: 18px;
     color: var(--muted);
     line-height: 1.7;
@@ -709,78 +521,43 @@
     margin: 0;
   }
 
-  /* FOOTER */
-  footer {
-    padding: 48px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  footer .nav-logo { font-size: 18px; }
-
-  .footer-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .footer-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-    transition: color 0.2s;
-  }
-
-  .footer-links a:hover { color: var(--text); }
-
-  .footer-copy {
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  /* DIVIDER */
-  .full-divider {
-    height: 1px;
-    background: var(--border);
-    width: 100%;
-  }
-
   @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    section { padding: 80px 24px; }
     .hero { padding: 120px 24px 60px; }
     .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { padding: 28px 20px; }
     .two-col, .defense-inner { grid-template-columns: 1fr; gap: 40px; }
-    .market-grid { grid-template-columns: 1fr; }
-    .model-grid { grid-template-columns: 1fr; }
-    .claim-grid { grid-template-columns: 1fr; }
-    .arch-layer { grid-template-columns: 60px 1fr; }
+    .market-grid, .model-grid, .claim-grid { grid-template-columns: 1fr; }
+    .arch-layer { grid-template-columns: 60px 1fr; gap: 12px; }
     .arch-layer-desc, .arch-layer-latency { display: none; }
-    footer { flex-direction: column; gap: 24px; text-align: center; }
-    .defense-section { margin: 0 -24px; }
+    .defense-section { padding: 80px 24px; }
+    .yc-section { padding: 80px 24px; }
   }
 </style>
 </head>
 <body>
 
+<a href="#main" class="skip-link">Skip to content</a>
+
 <nav>
   <a href="index.html" class="nav-logo">AI<span>OS</span></a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <ul class="nav-links" id="nav-menu">
     <li><a href="#architecture">Architecture</a></li>
-    <li><a href="#markets">Markets</a></li>
-    <li><a href="#defense">Defense</a></li>
     <li><a href="product.html">Product</a></li>
     <li><a href="development.html">Development</a></li>
-    <li><a href="mailto:hello@aios.ai" class="nav-cta">Contact</a></li>
+    <li><a href="mailto:chris@chris.vet" class="nav-cta">Contact</a></li>
   </ul>
 </nav>
 
+<main id="main">
+
 <!-- HERO -->
 <div class="hero">
-  <canvas id="neural-canvas"></canvas>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
   <div class="hero-content">
     <div class="hero-eyebrow">
       <span class="pulse-dot"></span>
@@ -804,7 +581,7 @@
     <span class="layer-chip">L4 · Inference</span>
     <span class="layer-chip">L5 · Strategy</span>
     <span class="layer-chip">L6 · Learning</span>
-    <span class="layer-chip" style="border-color:rgba(123,47,255,0.4);color:var(--violet)">Arbiter · Alignment</span>
+    <span class="layer-chip arbiter">Arbiter · Alignment</span>
   </div>
 </div>
 
@@ -909,7 +686,7 @@
     </div>
     <div class="arbiter-bar">
       <span class="arch-layer-id">⬡</span>
-      <span class="arch-layer-name" style="color:var(--violet)">Arbiter</span>
+      <span class="arch-layer-name">Arbiter</span>
       <span class="arch-layer-desc">Orthogonal alignment agent · Reads all telemetry · Enforces constraints at L2 · Human-in-the-loop gate · Cannot be bypassed by AI layers</span>
     </div>
   </div>
@@ -964,8 +741,6 @@
   </div>
 </section>
 
-<div class="full-divider"></div>
-
 <!-- DEFENSE -->
 <div class="defense-section" id="defense">
   <div class="defense-inner">
@@ -978,7 +753,7 @@
       <p>
         Free Space Optical (1550nm) mesh networking provides near-zero RF signature, invisible to standard night vision, with layered fallback to 60GHz WiGig and FHSS RF. Swarm coordination survives total RF jamming.
       </p>
-      <a href="development.html#defense" class="btn-primary" style="display:inline-flex;margin-top:12px;">View Development Roadmap →</a>
+      <a href="development.html#defense" class="btn-primary" style="margin-top:12px;">View Development Roadmap →</a>
     </div>
     <div class="defense-specs">
       <div class="defense-spec">
@@ -1046,9 +821,9 @@
 
 <div class="full-divider"></div>
 
-<!-- YC CLOSE -->
+<!-- WHY NOW -->
 <div class="yc-section">
-  <div class="section-eyebrow" style="text-align:center">Why Now</div>
+  <div class="section-eyebrow">Why Now</div>
   <h2>The physical AI era<br>needs its TCP/IP moment.</h2>
   <p>
     Every physical AI system built today is a bespoke one-off on a 1970s OS. AIOS is the standard substrate that was always missing. We already built the kernel. It is running bare metal on real silicon right now.
@@ -1070,194 +845,224 @@
   <a href="development.html" class="btn-primary">View Full Development Roadmap →</a>
 </div>
 
+</main>
+
 <footer>
   <a href="index.html" class="nav-logo">AI<span>OS</span></a>
   <ul class="footer-links">
     <li><a href="#architecture">Architecture</a></li>
     <li><a href="#markets">Markets</a></li>
+    <li><a href="#defense">Defense</a></li>
     <li><a href="product.html">Product</a></li>
     <li><a href="development.html">Development</a></li>
-    <li><a href="mailto:hello@aios.ai">Contact</a></li>
+    <li><a href="mailto:chris@chris.vet">Contact</a></li>
   </ul>
   <span class="footer-copy">© 2026 AIOS · Z Holdings LLC</span>
 </footer>
 
 <script>
-// ── Neural Network Canvas ──────────────────────────────────────────────────
-const canvas = document.getElementById('neural-canvas');
-const ctx = canvas.getContext('2d');
+// ── Neural network hero backdrop ──────────────────────────────────────────
+(function () {
+  'use strict';
 
-function resize() {
-  canvas.width = canvas.offsetWidth;
-  canvas.height = canvas.offsetHeight;
-}
-resize();
-window.addEventListener('resize', () => { resize(); });
+  var canvas = document.getElementById('neural-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
 
-const CYAN = '#1A6FFF';
-const VIOLET = '#7B2FFF';
-const WHITE = '#F0F4FF';
+  var BLUE_RGB = '26,111,255';
+  var VIOLET_RGB = '123,47,255';
 
-// Layer definitions
-const LAYERS = [
-  { name: 'L6', y: 0.15, color: '#7B2FFF', nodes: 3 },
-  { name: 'L5', y: 0.27, color: '#4D6FFF', nodes: 5 },
-  { name: 'L4', y: 0.40, color: '#1A6FFF', nodes: 6 },
-  { name: 'L3', y: 0.53, color: '#1A9FFF', nodes: 8 },
-  { name: 'L2', y: 0.67, color: '#1A6FFF', nodes: 6 },
-  { name: 'L1', y: 0.80, color: '#4DAFFF', nodes: 4 },
-];
+  var LAYERS = [
+    { name: 'L6', y: 0.15, color: '#7B2FFF', nodes: 3 },
+    { name: 'L5', y: 0.27, color: '#4D6FFF', nodes: 5 },
+    { name: 'L4', y: 0.40, color: '#1A6FFF', nodes: 6 },
+    { name: 'L3', y: 0.53, color: '#1A9FFF', nodes: 8 },
+    { name: 'L2', y: 0.67, color: '#1A6FFF', nodes: 6 },
+    { name: 'L1', y: 0.80, color: '#4DAFFF', nodes: 4 }
+  ];
 
-let nodes = [];
-let signals = [];
-let t = 0;
+  var W = 0, H = 0;
+  var nodes = [];
+  var signals = [];
+  var t = 0;
 
-function buildNodes() {
-  nodes = [];
-  LAYERS.forEach((layer, li) => {
-    for (let i = 0; i < layer.nodes; i++) {
-      const frac = (i + 1) / (layer.nodes + 1);
-      nodes.push({
-        x: frac,
-        y: layer.y,
-        layer: li,
-        color: layer.color,
-        r: 4 + Math.random() * 2,
-        pulse: Math.random() * Math.PI * 2,
+  // Back the canvas with real device pixels so the graph stays crisp on
+  // retina displays, then do all drawing math in CSS pixels.
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function buildNodes() {
+    nodes = [];
+    LAYERS.forEach(function (layer, li) {
+      for (var i = 0; i < layer.nodes; i++) {
+        nodes.push({
+          x: (i + 1) / (layer.nodes + 1),
+          y: layer.y,
+          layer: li,
+          color: layer.color,
+          r: 4 + Math.random() * 2,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+    });
+  }
+
+  function nodesIn(layer) {
+    return nodes.filter(function (n) { return n.layer === layer; });
+  }
+
+  function spawnSignal() {
+    var fromLayer = Math.floor(Math.random() * (LAYERS.length - 1));
+    var from = nodesIn(fromLayer);
+    var to = nodesIn(fromLayer + 1);
+    if (!from.length || !to.length) return;
+    signals.push({
+      from: from[Math.floor(Math.random() * from.length)],
+      to: to[Math.floor(Math.random() * to.length)],
+      progress: 0,
+      speed: 0.008 + Math.random() * 0.012,
+      violet: false
+    });
+  }
+
+  // The Arbiter reaches back up the stack. Drawn in violet so it reads as the
+  // alignment layer, matching how it is coloured everywhere else on the site.
+  function spawnArbiterSignal() {
+    var toLayer = Math.floor(Math.random() * LAYERS.length);
+    var to = nodesIn(toLayer);
+    var from = nodesIn(Math.min(toLayer + 1, LAYERS.length - 1));
+    if (!to.length || !from.length) return;
+    signals.push({
+      from: from[Math.floor(Math.random() * from.length)],
+      to: to[Math.floor(Math.random() * to.length)],
+      progress: 0,
+      speed: 0.005 + Math.random() * 0.008,
+      violet: true
+    });
+  }
+
+  function draw(animate) {
+    ctx.clearRect(0, 0, W, H);
+    t += 0.01;
+
+    // Faint full mesh between adjacent layers.
+    ctx.strokeStyle = 'rgba(26,111,255,0.05)';
+    ctx.lineWidth = 0.5;
+    for (var li = 0; li < LAYERS.length - 1; li++) {
+      var fromNodes = nodesIn(li);
+      var toNodes = nodesIn(li + 1);
+      fromNodes.forEach(function (fn) {
+        toNodes.forEach(function (tn) {
+          ctx.beginPath();
+          ctx.moveTo(fn.x * W, fn.y * H);
+          ctx.lineTo(tn.x * W, tn.y * H);
+          ctx.stroke();
+        });
       });
     }
-  });
-}
-buildNodes();
 
-function getNodePos(n) {
-  return {
-    x: n.x * canvas.width,
-    y: n.y * canvas.height,
-  };
-}
+    if (animate) {
+      signals = signals.filter(function (s) { return s.progress < 1.2; });
+      signals.forEach(function (s) {
+        s.progress += s.speed;
+        var rgb = s.violet ? VIOLET_RGB : BLUE_RGB;
+        var fx = s.from.x * W, fy = s.from.y * H;
+        var tx = s.to.x * W, ty = s.to.y * H;
+        var p = Math.min(s.progress, 1);
+        var x = fx + (tx - fx) * p;
+        var y = fy + (ty - fy) * p;
+        var alpha = s.progress < 1 ? 1 : Math.max(0, 1.2 - s.progress) * 5;
 
-function spawnSignal() {
-  const fromLayer = Math.floor(Math.random() * (LAYERS.length - 1));
-  const toLayer = fromLayer + 1;
-  const fromNodes = nodes.filter(n => n.layer === fromLayer);
-  const toNodes = nodes.filter(n => n.layer === toLayer);
-  if (!fromNodes.length || !toNodes.length) return;
-  const from = fromNodes[Math.floor(Math.random() * fromNodes.length)];
-  const to = toNodes[Math.floor(Math.random() * toNodes.length)];
-  signals.push({ from, to, progress: 0, speed: 0.008 + Math.random() * 0.012, alpha: 1 });
-}
-
-function drawFrame() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  t += 0.01;
-
-  // Draw connections (faint)
-  LAYERS.forEach((_, li) => {
-    if (li >= LAYERS.length - 1) return;
-    const fromNodes = nodes.filter(n => n.layer === li);
-    const toNodes = nodes.filter(n => n.layer === li + 1);
-    fromNodes.forEach(fn => {
-      toNodes.forEach(tn => {
-        const fp = getNodePos(fn);
-        const tp = getNodePos(tn);
+        var t0 = Math.max(0, s.progress - 0.15);
+        var x0 = fx + (tx - fx) * t0;
+        var y0 = fy + (ty - fy) * t0;
+        var grad = ctx.createLinearGradient(x0, y0, x, y);
+        grad.addColorStop(0, 'rgba(' + rgb + ',0)');
+        grad.addColorStop(1, 'rgba(' + rgb + ',' + (alpha * 0.8) + ')');
         ctx.beginPath();
-        ctx.moveTo(fp.x, fp.y);
-        ctx.lineTo(tp.x, tp.y);
-        ctx.strokeStyle = 'rgba(26,111,255,0.05)';
-        ctx.lineWidth = 0.5;
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + alpha + ')';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x, y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (alpha * 0.15) + ')';
+        ctx.fill();
       });
+    }
+
+    nodes.forEach(function (n) {
+      var x = n.x * W, y = n.y * H;
+      var pulse = animate ? Math.sin(t * 1.5 + n.pulse) * 0.5 + 0.5 : 0.5;
+
+      var glow = ctx.createRadialGradient(x, y, 0, x, y, 20);
+      glow.addColorStop(0, n.color + '22');
+      glow.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.arc(x, y, 20, 0, Math.PI * 2);
+      ctx.fillStyle = glow;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, n.r + pulse * 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = n.color + 'CC';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, n.r * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF55';
+      ctx.fill();
     });
-  });
 
-  // Draw signals
-  signals = signals.filter(s => s.progress < 1.2);
-  signals.forEach(s => {
-    s.progress += s.speed;
-    const fp = getNodePos(s.from);
-    const tp = getNodePos(s.to);
-    const x = fp.x + (tp.x - fp.x) * Math.min(s.progress, 1);
-    const y = fp.y + (tp.y - fp.y) * Math.min(s.progress, 1);
-    const alpha = s.progress < 1 ? 1 : Math.max(0, 1.2 - s.progress) * 5;
-
-    // Trail
-    const trailLen = 0.15;
-    const t0 = Math.max(0, s.progress - trailLen);
-    const tx0 = fp.x + (tp.x - fp.x) * t0;
-    const ty0 = fp.y + (tp.y - fp.y) * t0;
-    const grad = ctx.createLinearGradient(tx0, ty0, x, y);
-    grad.addColorStop(0, 'rgba(26,111,255,0)');
-    grad.addColorStop(1, `rgba(26,111,255,${alpha * 0.8})`);
-    ctx.beginPath();
-    ctx.moveTo(tx0, ty0);
-    ctx.lineTo(x, y);
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Dot
-    ctx.beginPath();
-    ctx.arc(x, y, 3, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(26,111,255,${alpha})`;
-    ctx.fill();
-
-    // Glow
-    ctx.beginPath();
-    ctx.arc(x, y, 7, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(26,111,255,${alpha * 0.15})`;
-    ctx.fill();
-  });
-
-  // Draw nodes
-  nodes.forEach(n => {
-    const p = getNodePos(n);
-    const pulse = Math.sin(t * 1.5 + n.pulse) * 0.5 + 0.5;
-
-    // Outer glow
-    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 20);
-    glow.addColorStop(0, n.color + '22');
-    glow.addColorStop(1, 'transparent');
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 20, 0, Math.PI * 2);
-    ctx.fillStyle = glow;
-    ctx.fill();
-
-    // Node
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, n.r + pulse * 1.5, 0, Math.PI * 2);
-    ctx.fillStyle = n.color + 'CC';
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, n.r * 0.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#FFFFFF55';
-    ctx.fill();
-  });
-
-  // Spawn signals
-  if (Math.random() < 0.06) spawnSignal();
-  // Arbiter signals (random upward)
-  if (Math.random() < 0.02) {
-    const toLayer = Math.floor(Math.random() * LAYERS.length);
-    const to = nodes.filter(n => n.layer === toLayer);
-    const from = nodes.filter(n => n.layer === Math.min(toLayer + 1, LAYERS.length - 1));
-    if (to.length && from.length) {
-      signals.push({
-        from: from[Math.floor(Math.random() * from.length)],
-        to: to[Math.floor(Math.random() * to.length)],
-        progress: 0,
-        speed: 0.005 + Math.random() * 0.008,
-        alpha: 1,
-        violet: true,
-      });
+    if (animate) {
+      if (Math.random() < 0.06) spawnSignal();
+      if (Math.random() < 0.02) spawnArbiterSignal();
     }
   }
 
-  requestAnimationFrame(drawFrame);
-}
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-drawFrame();
+  resize();
+  buildNodes();
+
+  // Measuring once at parse time races initial layout and font loading, which
+  // leaves the backing store sized to a hero box that no longer exists.
+  // Observe the canvas so every reflow re-syncs it.
+  function onBoxChange() {
+    resize();
+    if (reduceMotion) draw(false);
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(onBoxChange).observe(canvas);
+  } else {
+    window.addEventListener('resize', onBoxChange);
+  }
+
+  if (reduceMotion) {
+    // Render the graph once, static, and leave it alone.
+    draw(false);
+  } else {
+    (function loop() {
+      draw(true);
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
 </script>
 </body>
 </html>
