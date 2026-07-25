@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Development — AIOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black:  #020408;
+    --navy:   #0A1628;
+    --blue:   #1A6FFF;
+    --violet: #7B2FFF;
+    --green:  #00FF94;
+    --text:   #F0F4FF;
+    --muted:  #8892AA;
+    --card:   #0D1E3A;
+    --border: rgba(26,111,255,0.18);
+    --glow:   rgba(26,111,255,0.06);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(2,4,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--blue) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    padding: 160px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .page-header-left .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 20px;
+  }
+  .page-header-left h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+  }
+  .page-header-left h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .page-header-right p {
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .page-header-right strong { color: var(--text); font-weight: 500; }
+
+  /* STATUS BAR */
+  .status-bar {
+    max-width: 1200px;
+    margin: 0 auto 0;
+    padding: 0 48px 80px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .status-chip.done {
+    border-color: rgba(0,255,148,0.3);
+    background: rgba(0,255,148,0.06);
+    color: var(--green);
+  }
+  .status-chip.active {
+    border-color: rgba(26,111,255,0.3);
+    background: rgba(26,111,255,0.06);
+    color: var(--blue);
+  }
+  .status-chip.upcoming {
+    border-color: rgba(136,146,170,0.2);
+    background: transparent;
+    color: var(--muted);
+  }
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .status-dot.pulse { animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .full-divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+  }
+
+  .timeline-nav {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    padding-right: 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .timeline-nav h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-nav-list { list-style: none; }
+
+  .phase-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(26,111,255,0.06);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .phase-nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .phase-nav-dot.done { background: var(--green); }
+  .phase-nav-dot.active { background: var(--blue); animation: pulse 2s infinite; }
+  .phase-nav-dot.upcoming { background: rgba(136,146,170,0.3); }
+
+  .phase-nav-label {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .phase-nav-item:hover .phase-nav-label { color: var(--text); }
+
+  /* PHASE SECTIONS */
+  .phases {
+    padding-left: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .phase-block {
+    padding: 0 0 80px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 80px;
+  }
+
+  .phase-block:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .phase-badge {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  .phase-badge.done {
+    background: rgba(0,255,148,0.1);
+    border: 1px solid rgba(0,255,148,0.3);
+    color: var(--green);
+  }
+
+  .phase-badge.active {
+    background: rgba(26,111,255,0.1);
+    border: 1px solid rgba(26,111,255,0.3);
+    color: var(--blue);
+  }
+
+  .phase-badge.upcoming {
+    background: rgba(123,47,255,0.1);
+    border: 1px solid rgba(123,47,255,0.2);
+    color: var(--violet);
+  }
+
+  .phase-title-group h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+
+  .phase-title-group .phase-sub {
+    font-size: 14px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .phase-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 640px;
+  }
+
+  /* OP CHECK BLOCK */
+  .op-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .op-check::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+
+  .op-check.done::before { background: var(--green); }
+  .op-check.active::before { background: var(--blue); }
+  .op-check.upcoming::before { background: var(--violet); }
+
+  .op-check-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .op-check-content h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .op-check-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .op-check-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(26,111,255,0.08);
+    border: 1px solid rgba(26,111,255,0.15);
+    color: var(--blue);
+  }
+
+  .tag.violet {
+    background: rgba(123,47,255,0.08);
+    border-color: rgba(123,47,255,0.2);
+    color: var(--violet);
+  }
+
+  .tag.green {
+    background: rgba(0,255,148,0.08);
+    border-color: rgba(0,255,148,0.2);
+    color: var(--green);
+  }
+
+  .op-check-status {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .op-check-status.done {
+    background: rgba(0,255,148,0.1);
+    color: var(--green);
+  }
+
+  .op-check-status.active {
+    background: rgba(26,111,255,0.1);
+    color: var(--blue);
+  }
+
+  .op-check-status.upcoming {
+    background: rgba(123,47,255,0.08);
+    color: var(--violet);
+  }
+
+  /* PLATFORM SWAP SECTION */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .platform-card {
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .platform-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .platform-card.done::after { background: var(--green); }
+  .platform-card.active::after { background: var(--blue); }
+  .platform-card.upcoming::after { background: var(--violet); }
+
+  .platform-emoji {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .platform-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .platform-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .platform-card .tag { display: inline-block; }
+
+  /* TECH STACK */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .tech-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .tech-row-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 100px;
+  }
+
+  .tech-row-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* DEFENSE SECTION */
+  .defense-callout {
+    padding: 40px;
+    border: 1px solid rgba(123,47,255,0.25);
+    border-radius: 8px;
+    background: rgba(123,47,255,0.05);
+    margin-top: 32px;
+  }
+
+  .defense-callout h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--violet);
+  }
+
+  .defense-callout p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .defense-callout ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .defense-callout li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .defense-callout li::before {
+    content: '→';
+    color: var(--violet);
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+  }
+
+  .footer-links { display: flex; gap: 32px; list-style: none; }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .page-header { grid-template-columns: 1fr; padding: 140px 24px 60px; gap: 32px; }
+    .status-bar { padding: 0 24px 60px; }
+    .timeline { grid-template-columns: 1fr; padding: 48px 24px; }
+    .timeline-nav { display: none; }
+    .phases { padding-left: 0; }
+    .platform-grid { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AI<span>OS</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#architecture">Architecture</a></li>
+    <li><a href="index.html#markets">Markets</a></li>
+    <li><a href="index.html#defense">Defense</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="development.html" class="active">Development</a></li>
+    <li><a href="mailto:hello@aios.ai" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-left">
+    <div class="eyebrow">Development Roadmap</div>
+    <h1>Built from<br>scratch.<br><em>Running now.</em></h1>
+  </div>
+  <div class="page-header-right">
+    <p>AIOS is not a research project. The kernel was written in Rust from absolute zero — no existing OS underneath, no Linux, no RTOS. It boots bare metal on a Raspberry Pi 5 with a Hailo-10H AI accelerator. <strong>Op Check A is complete. AI-generated policy values are influencing the kernel scheduler on real silicon right now.</strong></p>
+    <p>Every phase below has a specific, demonstrable milestone. Either the drone flies autonomously, or it doesn't. We build in public.</p>
+  </div>
+</div>
+
+<div class="status-bar">
+  <span class="status-chip done"><span class="status-dot"></span>Phase 0 — Complete</span>
+  <span class="status-chip done"><span class="status-dot"></span>Phase 1 — Complete</span>
+  <span class="status-chip active"><span class="status-dot pulse"></span>Phase 2 — Active</span>
+  <span class="status-chip upcoming"><span class="status-dot"></span>Phase 3 — Q4 2026</span>
+  <span class="status-chip upcoming"><span class="status-dot"></span>Op Check E — Post-Seed</span>
+  <span class="status-chip upcoming"><span class="status-dot"></span>Op Check G — Series A</span>
+</div>
+
+<div class="full-divider"></div>
+
+<div class="timeline">
+  <!-- NAV -->
+  <div class="timeline-nav">
+    <h3>Jump To</h3>
+    <ul class="phase-nav-list">
+      <li><a href="#tech-stack" class="phase-nav-item">
+        <span class="phase-nav-dot done"></span>
+        <span class="phase-nav-label">Technology Stack</span>
+      </a></li>
+      <li><a href="#phase0" class="phase-nav-item">
+        <span class="phase-nav-dot done"></span>
+        <span class="phase-nav-label">Phase 0 — Kernel</span>
+      </a></li>
+      <li><a href="#phase1" class="phase-nav-item">
+        <span class="phase-nav-dot done"></span>
+        <span class="phase-nav-label">Phase 1 — Scheduler</span>
+      </a></li>
+      <li><a href="#phase2" class="phase-nav-item">
+        <span class="phase-nav-dot active"></span>
+        <span class="phase-nav-label">Phase 2 — Pi + Sim</span>
+      </a></li>
+      <li><a href="#platforms" class="phase-nav-item">
+        <span class="phase-nav-dot upcoming"></span>
+        <span class="phase-nav-label">Platform Swaps</span>
+      </a></li>
+      <li><a href="#phase3" class="phase-nav-item">
+        <span class="phase-nav-dot upcoming"></span>
+        <span class="phase-nav-label">Phase 3 — Drone Demo</span>
+      </a></li>
+      <li><a href="#defense" class="phase-nav-item">
+        <span class="phase-nav-dot upcoming"></span>
+        <span class="phase-nav-label">Defense Applications</span>
+      </a></li>
+      <li><a href="#future" class="phase-nav-item">
+        <span class="phase-nav-dot upcoming"></span>
+        <span class="phase-nav-label">Beyond the Demo</span>
+      </a></li>
+    </ul>
+  </div>
+
+  <!-- PHASES -->
+  <div class="phases">
+
+    <!-- TECH STACK -->
+    <div class="phase-block" id="tech-stack">
+      <div class="phase-header">
+        <span class="phase-badge done">Foundation</span>
+        <div class="phase-title-group">
+          <h2>Technology Stack</h2>
+          <span class="phase-sub">What is running right now</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        Every component was chosen for a reason. No Linux. No RTOS underneath. The kernel is the first code that runs after boot. The AI accelerator speaks directly to it via PCIe.
+      </p>
+      <div class="tech-grid">
+        <div class="tech-row">
+          <span class="tech-row-label">Language</span>
+          <span class="tech-row-value">Rust (no_std, bare metal)</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Edge node</span>
+          <span class="tech-row-value">Raspberry Pi 5 · 4GB</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">AI accelerator</span>
+          <span class="tech-row-value">Hailo-10H · 40 TOPS · 8GB</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Inference</span>
+          <span class="tech-row-value">hailort 4.17+ · bare metal PCIe</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Target arch</span>
+          <span class="tech-row-value">aarch64-unknown-none</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Toolchain</span>
+          <span class="tech-row-value">Rust nightly · pinned</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Fog node</span>
+          <span class="tech-row-value">Mac · Docker ARM Ubuntu</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Demo fog</span>
+          <span class="tech-row-value">Jetson AGX Orin 64GB (owned)</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Flight sim</span>
+          <span class="tech-row-value">AirSim · Velocidrone</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Flight ctrl</span>
+          <span class="tech-row-value">Betaflight FC via MAVLink</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Data link</span>
+          <span class="tech-row-value">60GHz WiGig + ExpressLRS 2.4GHz</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-row-label">Patents</span>
+          <span class="tech-row-value">Provisional filed · expanding</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 0 -->
+    <div class="phase-block" id="phase0">
+      <div class="phase-header">
+        <span class="phase-badge done">✓ Complete</span>
+        <div class="phase-title-group">
+          <h2>Phase 0 — Kernel Foundation</h2>
+          <span class="phase-sub">checkpoint-5.2-verified · June 2026</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        Built a working x86_64 bare metal kernel in Rust with zero existing OS below it. Boots on QEMU with framebuffer, interrupt handling, memory management, and a double-buffered policy cache for zero-copy AI-to-kernel communication.
+      </p>
+      <div class="op-check done">
+        <span class="op-check-icon">✅</span>
+        <div class="op-check-content">
+          <h3>Bare Metal Kernel Boots</h3>
+          <p>Custom bootloader, VGA framebuffer, COM1 UART, GDT/TSS, IDT with full exception handlers, 8259 PIC, PIT 100Hz timer. Physical memory detection and frame allocator. LockedHeap at 0x4444_4444_0000. Policy cache with UnsafeCell double-buffer and atomic swap. IPC ring buffer with L1Telemetry. 10 consecutive QEMU test runs passing 9 checks each.</p>
+          <div class="op-check-tags">
+            <span class="tag green">Verified</span>
+            <span class="tag">Rust no_std</span>
+            <span class="tag">x86_64</span>
+            <span class="tag">QEMU 9/9</span>
+          </div>
+        </div>
+        <span class="op-check-status done">Complete</span>
+      </div>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase-block" id="phase1">
+      <div class="phase-header">
+        <span class="phase-badge done">✓ Complete</span>
+        <div class="phase-title-group">
+          <h2>Phase 1 — Scheduler, IPC, Skills</h2>
+          <span class="phase-sub">checkpoint-1.5.2-verified · June 2026</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        Transformed the Phase 0 foundation into a process-capable kernel with a round-robin scheduler, live telemetry flowing through the IPC ring, the first skill loading from disk, and a MAVLink L2 driver stub ready for hardware. Policy cache receiving hardcoded AI-informed values.
+      </p>
+      <div class="op-check done">
+        <span class="op-check-icon">✅</span>
+        <div class="op-check-content">
+          <h3>Process Scheduling + IPC Live</h3>
+          <p>sync.rs shared primitives. Task struct, PID allocator, context switching (callee-saved, first-run trampoline). Round-robin scheduler with two-function ISR split (tick/maybe_schedule). Live L1Telemetry in IPC ring. Policy cache writer with hardcoded values. general_compute skill loading from virtio-blk at boot. MAVLink L2 driver stub compiled. 14-check test harness passing 10 consecutive runs.</p>
+          <div class="op-check-tags">
+            <span class="tag green">Verified</span>
+            <span class="tag">ARM64 ready</span>
+            <span class="tag">14/14 checks</span>
+            <span class="tag">Skills loaded</span>
+          </div>
+        </div>
+        <span class="op-check-status done">Complete</span>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-block" id="phase2">
+      <div class="phase-header">
+        <span class="phase-badge active">⬤ Active</span>
+        <div class="phase-title-group">
+          <h2>Phase 2 — Pi Bare Metal + Sim Flight</h2>
+          <span class="phase-sub">Op Check A complete · Op Check B in progress</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        The kernel crossed from x86_64 simulation to ARM64 real silicon. Op Check A is verified — AIOS boots on Pi 5, the Hailo-10H is integrated, and AI-generated policy values are flowing from a fog node into the kernel scheduler on real hardware. Sim flight toward 1000 gate completions is underway.
+      </p>
+      <div class="op-check done">
+        <span class="op-check-icon">✅</span>
+        <div class="op-check-content">
+          <h3>Op Check A — Pi Bare Metal Boot</h3>
+          <p>ARM64 cross-compilation to aarch64-unknown-none. BCM2712 UART, GIC-400 interrupt controller, ARM Generic Timer at 100Hz, MMU with correct memory attributes. Full Phase 1 subsystem port to ARM. USB-C tether, gRPC fog link. First AI-generated sched_weights from Mac inference engine influencing the kernel scheduler on real Pi 5 silicon. Hailo-10H PCIe initialized bare metal.</p>
+          <div class="op-check-tags">
+            <span class="tag green">Complete</span>
+            <span class="tag">Pi 5 · ARM64</span>
+            <span class="tag">Hailo-10H live</span>
+            <span class="tag">AI at L1</span>
+          </div>
+        </div>
+        <span class="op-check-status done">Complete</span>
+      </div>
+      <div class="op-check active">
+        <span class="op-check-icon">🔄</span>
+        <div class="op-check-content">
+          <h3>Op Check B — 1000 Sim Gate Completions</h3>
+          <p>Pi L1-L3 controlling a simulated racing drone via MAVLink + AirSim on Mac. Hailo-10H running YOLOv8-nano gate detection (hailo10h target). SLAM course awareness slow thread. PCC pace navigator with confidence-weighted handoff. Racing agent at L5. Nightly training cycle running on sim telemetry. Target: 1000+ gate completions, &gt;80% threading rate, &lt;5ms Hailo inference.</p>
+          <div class="op-check-tags">
+            <span class="tag">Gate detection</span>
+            <span class="tag">SLAM</span>
+            <span class="tag">PCC active</span>
+            <span class="tag">Nightly training</span>
+          </div>
+        </div>
+        <span class="op-check-status active">In Progress</span>
+      </div>
+    </div>
+
+    <!-- PLATFORM SWAPS -->
+    <div class="phase-block" id="platforms">
+      <div class="phase-header">
+        <span class="phase-badge upcoming">Platform Swaps</span>
+        <div class="phase-title-group">
+          <h2>One OS. Any Body.</h2>
+          <span class="phase-sub">Proving the platform-agnostic claim</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        The most important architectural claim in AIOS is that adding a new physical platform costs weeks, not years. Swapping a skill package and writing an L2 driver — that's it. The kernel is unchanged. Every platform below runs the identical AIOS kernel.
+      </p>
+      <div class="platform-grid">
+        <div class="platform-card active">
+          <span class="platform-emoji">🏁</span>
+          <h3>Racing Drone</h3>
+          <p>Custom 5" build ~$590. Betaflight FC as L2 hardware. Pi 5 + Hailo-10H edge node. Three cameras. Blind start — course mapped in &lt;500ms.</p>
+          <span class="tag">Op Check D · Q4 2026</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">📦</span>
+          <h3>Cubebot</h3>
+          <p>WowWee Rovio platform swap. Cheap proof-of-concept: an old webcam robot becomes an autonomous AI home navigator via pure software. Same kernel, new L2 driver.</p>
+          <span class="tag violet">Proof of concept</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🐕</span>
+          <h3>Unitree Go2 EDU</h3>
+          <p>$16K platform with onboard Jetson Orin NX. Pure software swap — Unitree SDK becomes the AIOS L2 driver. 7-day improvement curve: clumsy on Day 1, competitive on Day 7.</p>
+          <span class="tag violet">Op Check E · Post-Seed</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🚶</span>
+          <h3>Unitree G1</h3>
+          <p>Humanoid platform. Same OS, same Arbiter, same nightly training cycle. Rapid adaptation learns new tasks in under 90 minutes with the onboard GPU training loop.</p>
+          <span class="tag violet">Op Check F · Post-Series A</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🏎</span>
+          <h3>F1 Challenge</h3>
+          <p>The verification target the architecture was designed around. Camera input, CAN bus vehicle control, real-time AI decision-making. Beat a human driver on a closed circuit.</p>
+          <span class="tag violet">Op Check G · Series A</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🔌</span>
+          <h3>Your Platform</h3>
+          <p>AIOS runs on any physical system via its translation driver — STANAG 4586, JAUS, MAVLink, or a vendor SDK. Existing certified flight software stays untouched.</p>
+          <span class="tag violet">Driver marketplace</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-block" id="phase3">
+      <div class="phase-header">
+        <span class="phase-badge upcoming">Q4 2026</span>
+        <div class="phase-title-group">
+          <h2>Phase 3 — Autonomous Racing Demo</h2>
+          <span class="phase-sub">Op Check D · The Pitch Demo ★</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        A physical racing drone. Real gates. Cold start. Natural language objective. AIOS maps the course in under 500ms and races it autonomously — no practice laps. This is the demo that raises the seed round.
+      </p>
+      <div class="op-check upcoming">
+        <span class="op-check-icon">🚁</span>
+        <div class="op-check-content">
+          <h3>Op Check C — First Real Hover</h3>
+          <p>Racing drone assembled (~$590 build). Pi integrated with Betaflight FC via MAVLink. ExpressLRS 2.4GHz RC override always in hand. 60GHz WiGig data link. Basic hover and flight patterns stable. Sim-to-real transfer validated.</p>
+          <div class="op-check-tags">
+            <span class="tag violet">Phase 3A</span>
+            <span class="tag">5" racing build</span>
+            <span class="tag">RC override</span>
+          </div>
+        </div>
+        <span class="op-check-status upcoming">Upcoming</span>
+      </div>
+      <div class="op-check upcoming">
+        <span class="op-check-icon">🏁</span>
+        <div class="op-check-content">
+          <h3>Op Check D — Full Autonomous Race ★</h3>
+          <p>Natural language objective → course completion. Blind start — course mapped in &lt;500ms from static pre-launch scan. PCC cue cascade threading all gates. Pace navigator calling gates ahead. 10 consecutive clean autonomous runs. This is the pitch demo.</p>
+          <div class="op-check-tags">
+            <span class="tag violet">Pitch Demo</span>
+            <span class="tag">NL objective</span>
+            <span class="tag">Blind start</span>
+            <span class="tag">10 clean runs</span>
+          </div>
+        </div>
+        <span class="op-check-status upcoming">Q4 2026</span>
+      </div>
+    </div>
+
+    <!-- DEFENSE -->
+    <div class="phase-block" id="defense">
+      <div class="phase-header">
+        <span class="phase-badge upcoming">SBIR Active</span>
+        <div class="phase-title-group">
+          <h2>Defense Applications</h2>
+          <span class="phase-sub">Autonomous UAS swarms · End of 2026 target</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        AIOS's decentralized architecture was designed to operate in denied, degraded, and contested environments. The racing drone demo is not the end goal — it is the proof point that unlocks the defense application path.
+      </p>
+      <div class="defense-callout">
+        <h3>DoW SBIR 2026 — UAS Swarm Coordination</h3>
+        <p>Targeting AFSOC's Adaptive Airborne Enterprise (A2E) and FANTOM requirements. AI-enabled multi-agent planning and adversarial reasoning for resilient decentralized UAS swarm coordination at 200+ nodes simultaneously.</p>
+        <ul>
+          <li>Each node runs AIOS L1-L5 fully autonomously — no central controller to lose</li>
+          <li>1550nm FSO optical mesh: zero RF signature, invisible to NVGs, near-impossible to jam</li>
+          <li>Store-and-forward swarm queue with 5-second staleness gating — stale data never poisons the swarm</li>
+          <li>Arbiter enforces Rules of Engagement at L2 on every node independently — architectural DoDD 3000.09 compliance</li>
+          <li>Commander's Intent as natural language system prompt — no hand-coded utility functions</li>
+          <li>VLM scene descriptions flow through laser mesh to balloon relay node running 13B aggregator LLM</li>
+          <li>Maritime F2T2EA &gt;100 NM offshore via persistent buoyant relay node at altitude</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FUTURE -->
+    <div class="phase-block" id="future">
+      <div class="phase-header">
+        <span class="phase-badge upcoming">Vision</span>
+        <div class="phase-title-group">
+          <h2>Beyond the Demo</h2>
+          <span class="phase-sub">The platform that compounds</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        Op Check D proves the architecture. Everything after is the same architecture running different hardware with different skill packages. The more platforms AIOS runs, the better the shared physics world model and skill library get for every platform.
+      </p>
+      <div class="op-check upcoming">
+        <span class="op-check-icon">🐕</span>
+        <div class="op-check-content">
+          <h3>Op Check E — Unitree Go2 EDU</h3>
+          <p>"Same OS. Different body." Pure software swap — Unitree SDK becomes the AIOS L2 driver. 7-day live improvement demo: Day 1 walks clumsily, Day 7 competes with the stock Unitree stack. Triggers Series A conversation.</p>
+          <div class="op-check-tags">
+            <span class="tag violet">Post-Seed</span>
+            <span class="tag">Go2 EDU Plus</span>
+            <span class="tag">7-day curve</span>
+          </div>
+        </div>
+        <span class="op-check-status upcoming">Post-Seed</span>
+      </div>
+      <div class="op-check upcoming">
+        <span class="op-check-icon">🚶</span>
+        <div class="op-check-content">
+          <h3>Op Check F — Unitree G1 Humanoid</h3>
+          <p>Humanoid platform. Rapid adaptation learns new tasks in under 90 minutes using the onboard Jetson GPU training loop. No engineers write new behaviors — L5 writes the reward function, L4 trains overnight. Triggers Tesla conversation.</p>
+          <div class="op-check-tags">
+            <span class="tag violet">Post-Series A</span>
+            <span class="tag">G1 humanoid</span>
+            <span class="tag">90-min adaptation</span>
+          </div>
+        </div>
+        <span class="op-check-status upcoming">Post-Series A</span>
+      </div>
+      <div class="op-check upcoming">
+        <span class="op-check-icon">🏎</span>
+        <div class="op-check-content">
+          <h3>Op Check G — F1 Challenge</h3>
+          <p>The verification target the entire architecture was designed around. Beat a human driver on a closed F1 circuit using camera input, CAN bus vehicle control, and real-time AI decision-making. Category-defining moment. After this: every physical AI company is a potential licensee.</p>
+          <div class="op-check-tags">
+            <span class="tag violet">Series A funded</span>
+            <span class="tag">CAN bus L2</span>
+            <span class="tag">Camera vision</span>
+            <span class="tag">Beat human</span>
+          </div>
+        </div>
+        <span class="op-check-status upcoming">Series A</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="nav-logo">AI<span>OS</span></a>
+  <ul class="footer-links">
+    <li><a href="index.html#architecture">Architecture</a></li>
+    <li><a href="index.html#markets">Markets</a></li>
+    <li><a href="development.html">Development</a></li>
+    <li><a href="mailto:hello@aios.ai">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 AIOS · Z Holdings LLC</span>
+</footer>
+
+</body>
+</html>

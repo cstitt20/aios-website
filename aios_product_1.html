@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — AIOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black:  #020408;
+    --navy:   #071020;
+    --blue:   #1A6FFF;
+    --blue-l: #4D9FFF;
+    --violet: #7B2FFF;
+    --green:  #00FF94;
+    --text:   #F0F4FF;
+    --muted:  #8892AA;
+    --card:   #0A1628;
+    --card2:  #0D1E3A;
+    --border: rgba(26,111,255,0.18);
+    --glow:   rgba(26,111,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(2,4,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
+    color: var(--text); text-decoration: none;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--blue);
+    color: var(--blue) !important; padding: 8px 20px; border-radius: 4px;
+  }
+
+  /* PAGE HERO */
+  .product-hero {
+    padding: 160px 48px 100px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 28px;
+    padding: 6px 14px; border: 1px solid var(--border);
+    border-radius: 20px; background: var(--glow);
+  }
+  .product-hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 700; letter-spacing: -0.04em; line-height: 1.0;
+    margin-bottom: 24px;
+  }
+  .product-hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .product-hero .sub {
+    font-size: 20px; color: var(--muted);
+    max-width: 640px; margin: 0 auto 48px;
+    font-weight: 300; line-height: 1.7;
+  }
+  .product-hero .sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue); color: var(--text);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: 15px; padding: 14px 28px; border-radius: 4px;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(26,111,255,0.5); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--text);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+    font-size: 15px; padding: 14px 28px; border-radius: 4px;
+    text-decoration: none; border: 1px solid rgba(240,244,255,0.2);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(240,244,255,0.5); background: rgba(240,244,255,0.05); }
+
+  /* PRODUCT VISUAL */
+  .product-visual {
+    width: 100%; max-width: 900px; margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--navy);
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(26,111,255,0.12), 0 40px 80px rgba(0,0,0,0.4);
+  }
+  .product-visual-bar {
+    background: rgba(26,111,255,0.08);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.red { background: #FF5F57; }
+  .dot.yellow { background: #FFBD2E; }
+  .dot.green { background: #28C840; }
+  .terminal-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--muted); margin-left: 8px;
+  }
+  .terminal-body {
+    padding: 28px 28px 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; line-height: 2.0;
+  }
+  .t-dim { color: #445566; }
+  .t-blue { color: var(--blue-l); }
+  .t-green { color: var(--green); }
+  .t-violet { color: #AA88FF; }
+  .t-white { color: var(--text); }
+  .t-muted { color: var(--muted); }
+  .t-line { display: block; }
+
+  .full-divider { height: 1px; background: var(--border); }
+
+  /* SECTION COMMON */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4vw, 48px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-body {
+    font-size: 18px; color: var(--muted); max-width: 580px;
+    line-height: 1.7; margin-bottom: 56px;
+  }
+
+  /* CORE PRODUCTS */
+  .product-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .product-card {
+    background: var(--card);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+  .product-card:hover { background: rgba(26,111,255,0.06); }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .product-card:hover::before { opacity: 1; }
+  .product-card-icon {
+    font-size: 32px; display: block; margin-bottom: 20px;
+  }
+  .product-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .product-card .card-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--blue); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .product-card p {
+    font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 28px;
+  }
+  .feature-list {
+    list-style: none; display: flex; flex-direction: column; gap: 10px;
+  }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; color: var(--muted);
+  }
+  .feature-list li::before {
+    content: '→'; color: var(--blue); font-size: 13px;
+    margin-top: 1px; flex-shrink: 0;
+  }
+  .product-card-full {
+    grid-column: 1 / -1;
+  }
+
+  /* CAPABILITY MATRIX */
+  .capability-matrix {
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .matrix-header {
+    display: grid;
+    grid-template-columns: 200px repeat(4, 1fr);
+    background: rgba(26,111,255,0.1);
+    border-bottom: 1px solid var(--border);
+  }
+  .matrix-header-cell {
+    padding: 16px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 600; color: var(--text);
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .matrix-header-cell:first-child { text-align: left; }
+  .matrix-header-cell:last-child { border-right: none; }
+  .matrix-row {
+    display: grid;
+    grid-template-columns: 200px repeat(4, 1fr);
+    border-bottom: 1px solid rgba(26,111,255,0.06);
+    transition: background 0.15s;
+  }
+  .matrix-row:last-child { border-bottom: none; }
+  .matrix-row:hover { background: rgba(26,111,255,0.04); }
+  .matrix-cell {
+    padding: 14px 20px;
+    font-size: 13px;
+    border-right: 1px solid rgba(26,111,255,0.06);
+    text-align: center;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .matrix-cell:first-child { text-align: left; justify-content: flex-start; color: var(--text); font-weight: 500; }
+  .matrix-cell:last-child { border-right: none; }
+  .check { color: var(--green); font-size: 16px; }
+  .cross { color: #FF5050; font-size: 16px; }
+  .partial { color: #FFB800; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+  .matrix-aios { background: rgba(26,111,255,0.05); }
+
+  /* HOW IT WORKS */
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .how-card {
+    padding: 36px 28px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    position: relative;
+  }
+  .how-step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 16px;
+  }
+  .how-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px;
+  }
+  .how-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .how-connector {
+    display: none;
+  }
+
+  /* LAYERS DEEP DIVE */
+  .layers-section {
+    padding: 100px 0;
+    background: var(--navy);
+    margin: 0;
+    width: 100%;
+  }
+  .layers-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+  .layers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 56px;
+  }
+  .layer-detail {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(2,4,8,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .layer-detail::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--blue), var(--violet));
+  }
+  .layer-detail-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--blue); letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .layer-detail h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 600; margin-bottom: 10px;
+  }
+  .layer-detail-latency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--violet); margin-bottom: 14px;
+  }
+  .layer-detail p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ARBITER FEATURE */
+  .arbiter-feature {
+    margin-top: 48px;
+    padding: 48px;
+    border: 1px solid rgba(123,47,255,0.3);
+    border-radius: 12px;
+    background: rgba(123,47,255,0.05);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .arbiter-feature h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -0.03em;
+    margin-bottom: 16px; color: var(--text);
+  }
+  .arbiter-feature h3 span { color: var(--violet); }
+  .arbiter-feature p { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+  .arbiter-claims { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .arbiter-claims li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; color: var(--muted);
+  }
+  .arbiter-claims li::before { content: '⬡'; color: var(--violet); flex-shrink: 0; }
+  .arbiter-visual {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .arbiter-v-layer {
+    padding: 14px 20px;
+    border-radius: 4px;
+    border: 1px solid;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .arbiter-v-layer.ai { border-color: rgba(26,111,255,0.3); background: rgba(26,111,255,0.06); color: var(--blue-l); }
+  .arbiter-v-layer.arbiter { border-color: rgba(123,47,255,0.4); background: rgba(123,47,255,0.1); color: #AA88FF; font-weight: 600; }
+  .arbiter-v-layer.hardware { border-color: rgba(0,255,148,0.2); background: rgba(0,255,148,0.04); color: #00FF94; }
+  .arbiter-v-arrow { text-align: center; color: var(--violet); font-size: 18px; line-height: 1; }
+  .arbiter-v-badge {
+    font-size: 10px; padding: 2px 6px; border-radius: 3px;
+    background: rgba(123,47,255,0.2); color: var(--violet);
+    letter-spacing: 0.06em;
+  }
+
+  /* LICENSING / PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .pricing-card {
+    padding: 40px 32px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: rgba(26,111,255,0.5);
+    background: rgba(26,111,255,0.06);
+  }
+  .pricing-card.featured::before {
+    content: 'Most Common';
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--blue); color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 0 0 6px 6px;
+  }
+  .pricing-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 12px;
+  }
+  .pricing-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .pricing-card .price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px; font-weight: 700; color: var(--blue);
+    letter-spacing: -0.04em; margin-bottom: 6px;
+    display: block;
+  }
+  .pricing-card .price-note {
+    font-size: 13px; color: var(--muted); margin-bottom: 24px;
+  }
+  .pricing-card p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 24px; }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pricing-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--muted);
+  }
+  .pricing-features li::before { content: '✓'; color: var(--green); flex-shrink: 0; }
+
+  /* L6 SERVICE */
+  .l6-section {
+    padding: 100px 48px;
+    background: linear-gradient(135deg, rgba(26,111,255,0.06), rgba(123,47,255,0.04));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0 -48px;
+  }
+  .l6-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .l6-inner h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 3vw, 42px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;
+  }
+  .l6-inner p { font-size: 17px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+  .l6-features {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .l6-feature {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 18px; border: 1px solid var(--border); border-radius: 6px;
+    background: rgba(2,4,8,0.4);
+  }
+  .l6-feature-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .l6-feature h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; font-weight: 600; margin-bottom: 4px;
+  }
+  .l6-feature p { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+  /* INTEGRATION */
+  .integration-strip {
+    padding: 60px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .integration-inner { max-width: 1200px; margin: 0 auto; }
+  .integration-inner .section-eyebrow { margin-bottom: 12px; }
+  .integration-inner h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px; font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 36px;
+  }
+  .integration-logos {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .integration-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; padding: 8px 16px;
+    border: 1px solid var(--border); border-radius: 4px;
+    color: var(--muted); background: var(--card);
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .integration-tag:hover { border-color: rgba(26,111,255,0.4); color: var(--text); }
+
+  /* CTA */
+  .cta-section {
+    padding: 120px 48px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .cta-section h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px;
+  }
+  .cta-section p {
+    font-size: 18px; color: var(--muted); line-height: 1.7; margin-bottom: 48px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-links { display: flex; gap: 32px; list-style: none; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .product-hero { padding: 140px 24px 80px; }
+    .product-cards { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .layers-grid { grid-template-columns: 1fr; }
+    .arbiter-feature { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .l6-section { margin: 0 -24px; }
+    .l6-inner { grid-template-columns: 1fr; gap: 40px; }
+    .integration-strip { padding: 60px 24px; }
+    .matrix-header, .matrix-row { grid-template-columns: 140px repeat(4, 1fr); }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .cta-section { padding: 80px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AI<span>OS</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#architecture">Architecture</a></li>
+    <li><a href="product.html" class="active">Product</a></li>
+    <li><a href="development.html">Development</a></li>
+    <li><a href="mailto:hello@aios.ai" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="product-hero">
+  <div class="hero-eyebrow">The Product</div>
+  <h1>The OS layer every<br>physical AI system<br><em>was missing.</em></h1>
+  <p class="sub">
+    AIOS is not a framework, a SDK, or a middleware add-on.
+    It is a <strong>complete operating system</strong> built from the kernel up,
+    where intelligence is compiled in and safety is enforced below it.
+  </p>
+  <div class="hero-actions">
+    <a href="development.html" class="btn-primary">See It Running →</a>
+    <a href="mailto:hello@aios.ai" class="btn-secondary">Request Access</a>
+  </div>
+
+  <!-- TERMINAL VISUAL -->
+  <div class="product-visual">
+    <div class="product-visual-bar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="terminal-label">aios — Pi 5 · Hailo-10H · bare metal · ARM64</span>
+    </div>
+    <div class="terminal-body">
+      <span class="t-line"><span class="t-dim">[  0.000ms]</span> <span class="t-green">AIOS ARM64 kernel booting — Pi 5 BCM2712</span></span>
+      <span class="t-line"><span class="t-dim">[  0.012ms]</span> <span class="t-blue">uart: PL011 initialized at 0xFE201000</span></span>
+      <span class="t-line"><span class="t-dim">[  0.034ms]</span> <span class="t-blue">mmu: enabled · caches on · MAIR configured</span></span>
+      <span class="t-line"><span class="t-dim">[  0.041ms]</span> <span class="t-blue">gic: GICv2 initialized · 100Hz ARM generic timer</span></span>
+      <span class="t-line"><span class="t-dim">[  0.089ms]</span> <span class="t-white">sync: Once&lt;T&gt; · Mutex&lt;T&gt; primitives loaded</span></span>
+      <span class="t-line"><span class="t-dim">[  0.112ms]</span> <span class="t-white">scheduler: round-robin · tick()/maybe_schedule() split</span></span>
+      <span class="t-line"><span class="t-dim">[  0.118ms]</span> <span class="t-white">policy: hardcoded weights written to staging buffer</span></span>
+      <span class="t-line"><span class="t-dim">[  0.119ms]</span> <span class="t-white">policy: commit() → active buffer swapped</span></span>
+      <span class="t-line"><span class="t-dim">[  0.203ms]</span> <span class="t-blue">skill: general_compute v0.1.0 loaded from disk</span></span>
+      <span class="t-line"><span class="t-dim">[  0.204ms]</span> <span class="t-blue">context: Idle → GeneralCompute</span></span>
+      <span class="t-line"><span class="t-dim">[  0.441ms]</span> <span class="t-violet">hailo: Hailo-10H PCIe initialized · 40 TOPS online</span></span>
+      <span class="t-line"><span class="t-dim">[  0.442ms]</span> <span class="t-violet">hailo: hailort 4.17+ · gate_detector_h10.hef loaded</span></span>
+      <span class="t-line"><span class="t-dim">[  1.203ms]</span> <span class="t-blue">link: fog node connected · gRPC channel established</span></span>
+      <span class="t-line"><span class="t-dim">[  1.847ms]</span> <span class="t-green">policy: AI values received — sched_weights[0]=1 (fog node)</span></span>
+      <span class="t-line"><span class="t-dim">[  1.848ms]</span> <span class="t-green">scheduler: AI-influenced decisions now active</span></span>
+      <span class="t-line"><span class="t-dim">[  2.001ms]</span> <span class="t-green">★ AIOS Phase 2A operational · Op Check A: VERIFIED ★</span></span>
+    </div>
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- CORE PRODUCTS -->
+<section>
+  <div class="section-eyebrow">What AIOS Ships</div>
+  <h2 class="section-title">Three things. One system.</h2>
+  <p class="section-body">AIOS is not a single product — it is a platform with three interlocking components that only make sense together.</p>
+
+  <div class="product-cards">
+    <div class="product-card">
+      <span class="product-card-icon">⚙️</span>
+      <div class="card-sub">L1–L5 · Licensed per unit</div>
+      <h3>AIOS Kernel</h3>
+      <p>The complete bare-metal OS stack — from the scheduler at L1 through inference at L4 and strategic agents at L5. Written in Rust. No dependencies. Ships as a compiled binary for the target platform.</p>
+      <ul class="feature-list">
+        <li>Compiled ternary weights in the L1 scheduler</li>
+        <li>Double-buffered atomic policy cache</li>
+        <li>Predictive Cue Cascade (PCC) perception pipeline</li>
+        <li>Skills system — immutable, verified, composable behaviors</li>
+        <li>Translation driver for foreign OS platforms (STANAG 4586, MAVLink, JAUS, SDK wrappers)</li>
+        <li>Sub-microsecond WCET scheduling budget</li>
+      </ul>
+    </div>
+    <div class="product-card">
+      <span class="product-card-icon">⬡</span>
+      <div class="card-sub">Cross-cutting · Always active</div>
+      <h3>The Arbiter</h3>
+      <p>The alignment agent that sits orthogonal to all layers. Reads every telemetry stream. Writes to the policy cache. Enforces hard constraints at L2 — below the AI, where it cannot be rationalized away.</p>
+      <ul class="feature-list">
+        <li>Hardware-enforced constraint gate at L2</li>
+        <li>Human-in-the-loop confirmation for configurable action classes</li>
+        <li>Architectural DoDD 3000.09 compliance for defense deployments</li>
+        <li>Constraint enforcement survives AI model compromise</li>
+        <li>Cryptographic authentication of swarm coordination messages</li>
+        <li>Reward function review before any training cycle executes</li>
+      </ul>
+    </div>
+    <div class="product-card product-card-full">
+      <span class="product-card-icon">☁️</span>
+      <div class="card-sub">L6 · Recurring subscription</div>
+      <h3>AIOS Cloud — L6-as-a-Service</h3>
+      <p>The nightly learning cycle that makes every fleet better every morning without a human touching it. AIOS Cloud runs the training infrastructure so your fleet doesn't have to. Every customer's anonymized fleet experience improves the shared physics world model and skill library — which benefits every other customer. The more platforms AIOS runs, the smarter the platform gets for everyone.</p>
+      <ul class="feature-list">
+        <li>Nightly training cycle: L5 writes reward functions, L4 runs sim episodes, improved weights deploy at dawn</li>
+        <li>Episodic memory aggregation — semantically queryable fleet experience across all deployments</li>
+        <li>Pre-trained physics world model library — platforms don't start from zero</li>
+        <li>Operator dashboard — cross-layer timeline, post-mortem query, fleet analytics</li>
+        <li>ObservationMode capture — demonstration-based learning, no re-programming</li>
+        <li>All training data stays yours — we retain aggregated physics knowledge only</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-eyebrow">How It Works</div>
+  <h2 class="section-title">From intent to actuation<br>in one unified system.</h2>
+  <p class="section-body">The same pipeline that flies a racing drone handles a humanoid, an autonomous vehicle, or a factory arm. Different skill package. Identical kernel.</p>
+
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-step">Step 01</div>
+      <h3>Natural Language Objective</h3>
+      <p>The operator states the goal in plain language. "Complete the gate course. Don't hit anyone." The Arbiter receives and validates the objective. L5 translates it into an ObjectiveState and begins planning.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-step">Step 02</div>
+      <h3>PCC Perception Pipeline</h3>
+      <p>L3 runs two threads simultaneously: the slow observer builds a course map and predicts future states, while the fast executor tracks immediate threats in real time. The confidence-weighted handoff between them is the PCC — anticipation before confirmation.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-step">Step 03</div>
+      <h3>Policy Cache → Actuation</h3>
+      <p>AI-generated decisions from L4-L5 update the double-buffered policy cache atomically. L1-L2 read from it continuously at sub-microsecond intervals. The Arbiter intercepts every command before it reaches L2. If it violates a constraint: blocked. The physical world only sees safe decisions.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-step">Step 04</div>
+      <h3>Nightly Self-Improvement</h3>
+      <p>Every flight generates training data. Every near-miss, every gate thread, every confidence score enters the Episodic Memory Store. Overnight, L5 writes a targeted reward function. L4 runs sim episodes. Better weights deploy at dawn. No engineer involved.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-step">Step 05</div>
+      <h3>Platform Swap</h3>
+      <p>New hardware arrives. AIOS boots, enumerates peripherals, matches a skill package from the library, and begins capability mapping. In hours the new platform is operational. The same kernel, unmodified, runs everything from a racing drone to a surgical robot.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-step">Step 06</div>
+      <h3>Rapid Adaptation</h3>
+      <p>For platforms with onboard training compute (Jetson AGX Orin), a 10-15 minute "sleep cycle" lets the system train on the last N attempts, find a better policy, and try again. Novel tasks go from zero to operational in under 90 minutes without a human writing new behaviors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER DETAIL -->
+<div class="layers-section">
+  <div class="layers-inner">
+    <div class="section-eyebrow">The Stack</div>
+    <h2 class="section-title">Every layer has a job.<br>None of them overlap.</h2>
+    <p class="section-body">Each layer has a strict latency budget, a defined interface contract, and a single responsibility. AI influence is present at every layer — not as an application, as the kernel itself.</p>
+
+    <div class="layers-grid">
+      <div class="layer-detail">
+        <div class="layer-detail-id">L1 · Kernel Core</div>
+        <h3>The Scheduler</h3>
+        <div class="layer-detail-latency">WCET &lt; 800ns · 100Hz base clock</div>
+        <p>Compiled ternary weights {-1, 0, 1} influence scheduling decisions directly. The AI is not a process asking for CPU time — it is the scheduling logic itself. Policy cache read at every tick via atomic Acquire load. Two-function ISR split (tick/maybe_schedule) prevents preemption from violating switch_to() safety contracts.</p>
+      </div>
+      <div class="layer-detail">
+        <div class="layer-detail-id">L2 · Hardware Interface</div>
+        <h3>The Safety Gate</h3>
+        <div class="layer-detail-latency">1–100µs · Hard constraint enforcement</div>
+        <p>Every actuator command passes through L2 before reaching hardware. The Arbiter's constraints are enforced here — not as software checks, as an architectural gate. A command that would violate other_risk_ceiling never reaches the motor controller, regardless of what L5 decided. Driver synthesis: L5 generates new hardware drivers from observed bus traffic, validated incrementally by the Arbiter at reduced authority.</p>
+      </div>
+      <div class="layer-detail">
+        <div class="layer-detail-id">L3 · Perception</div>
+        <h3>The PCC Engine</h3>
+        <div class="layer-detail-latency">100µs–1ms · Fast + slow threads</div>
+        <p>Two concurrent threads implement the Predictive Cue Cascade. The fast thread (Hailo-10H, &lt;5ms inference) tracks immediate observations. The slow thread (SLAM, 10Hz) builds a map of probable futures. The confidence-weighted handoff means the system acts on a predicted future state before it is confirmed — effective reaction time approaches zero for anticipated events.</p>
+      </div>
+      <div class="layer-detail">
+        <div class="layer-detail-id">L4 · Inference Engine</div>
+        <h3>Policy Generation</h3>
+        <div class="layer-detail-latency">1–10ms · Quantized LLM inference</div>
+        <p>Candle-based inference runtime running quantized models. Reads the current world state from L3 telemetry. Generates CorePolicyCache updates. Writes to the staging buffer; commits atomically via fetch_xor Release/Acquire pair. Also hosts the Episodic Memory Store — a vector database with semantic retrieval for the nightly training cycle and ObservationMode capture.</p>
+      </div>
+      <div class="layer-detail">
+        <div class="layer-detail-id">L5 · Strategic Agents</div>
+        <h3>Domain Intelligence</h3>
+        <div class="layer-detail-latency">10–100ms · Llama-class models</div>
+        <p>Domain-specific agents: racing agent, locomotion agent, defense coordination agent, mission planning agent. Each is a fine-tuned model loaded as part of the active skill package. L5 also writes reward functions for the nightly training cycle — it does not just execute policy, it authors the training logic that makes the next version of itself better.</p>
+      </div>
+      <div class="layer-detail">
+        <div class="layer-detail-id">L6 · Learning Infrastructure</div>
+        <h3>Self-Improvement Loop</h3>
+        <div class="layer-detail-latency">Seconds · Runs as AIOS Cloud</div>
+        <p>The nightly training cycle, operator dashboard, and fleet analytics. Runs on AIOS Cloud infrastructure — not on the device. Pulls telemetry from the Episodic Memory Store, runs sim episodes against the L5 reward function, evaluates performance delta, commits improved weights. The device wakes up better every morning. L6 never needs to be on the drone.</p>
+      </div>
+    </div>
+
+    <div class="arbiter-feature">
+      <div>
+        <h3>The <span>Arbiter</span> — Safety Below the AI</h3>
+        <p>Every other autonomous system enforces safety in application code — a function that gets called, a check that gets skipped, a policy that gets rationalized away by a sufficiently capable model.</p>
+        <p>The Arbiter is different. It sits at the hardware interface layer, reads all telemetry, and enforces constraints before any command reaches an actuator. The AI cannot bypass it because it does not run above the AI — it intercepts below it.</p>
+        <ul class="arbiter-claims">
+          <li>Orthogonal to all layers — reads everything, writes policy cache, blocks at L2</li>
+          <li>Cryptographically authenticates all swarm coordination messages before world model updates</li>
+          <li>Reviews reward functions before training executes — prevents unsafe behaviors from being learned</li>
+          <li>Human-in-the-loop gate for configurable action classes — architectural DoDD 3000.09 compliance</li>
+          <li>Cannot be bypassed by model output, adversarial inputs, or compromised skill packages</li>
+        </ul>
+      </div>
+      <div class="arbiter-visual">
+        <div class="arbiter-v-layer ai">L5 Strategic Agent <span style="color:var(--muted);font-size:11px">→ requests action</span></div>
+        <div class="arbiter-v-arrow">↓</div>
+        <div class="arbiter-v-layer ai">L4 Policy Cache write <span style="color:var(--muted);font-size:11px">→ staging buffer</span></div>
+        <div class="arbiter-v-arrow">↓</div>
+        <div class="arbiter-v-layer arbiter">⬡ Arbiter — constraint check <span class="arbiter-v-badge">GATE</span></div>
+        <div class="arbiter-v-arrow" style="color:#FF5050">↓ BLOCKED if constraint violated</div>
+        <div class="arbiter-v-layer hardware">L2 Hardware Interface <span style="color:var(--muted);font-size:11px">→ actuator command</span></div>
+        <div class="arbiter-v-arrow">↓</div>
+        <div class="arbiter-v-layer hardware">Physical Reality</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- CAPABILITY MATRIX -->
+<section>
+  <div class="section-eyebrow">Comparison</div>
+  <h2 class="section-title">What AIOS has that<br>nothing else does.</h2>
+  <p class="section-body">Every claim here is architectural — not a software feature that can be patched around, but a structural property of the system design.</p>
+
+  <div class="capability-matrix">
+    <div class="matrix-header">
+      <div class="matrix-header-cell">Capability</div>
+      <div class="matrix-header-cell" style="color:var(--blue)">AIOS</div>
+      <div class="matrix-header-cell">Linux + AI</div>
+      <div class="matrix-header-cell">RTOS + AI</div>
+      <div class="matrix-header-cell">Skydio / BD</div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">AI in kernel scheduler</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">Safety enforced below AI</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="partial">Partial</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">Natural language objective</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="partial">App layer</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">Platform swap in days</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗ months</span></div>
+      <div class="matrix-cell"><span class="cross">✗ months</span></div>
+      <div class="matrix-cell"><span class="cross">✗ years</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">Self-improving fleet</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="partial">Manual</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="partial">Single platform</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">Cross-fleet learning</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">EW-resilient swarm (FSO)</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">Deterministic WCET</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="partial">Partial</span></div>
+    </div>
+    <div class="matrix-row">
+      <div class="matrix-cell">Bare metal (no OS below)</div>
+      <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+      <div class="matrix-cell"><span class="check">✓</span></div>
+      <div class="matrix-cell"><span class="cross">✗</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- L6 SERVICE SECTION -->
+<div class="l6-section">
+  <div class="l6-inner">
+    <div>
+      <div class="section-eyebrow">AIOS Cloud</div>
+      <h2>The fleet gets smarter.<br>Every night. Automatically.</h2>
+      <p>AIOS Cloud is the L6 layer that makes the whole system compound over time. It is the reason a fleet running AIOS for a year is dramatically more capable than the same fleet in month one — and why a competitor who copies the kernel still cannot replicate the data advantage.</p>
+      <p>Every AIOS deployment contributes to and benefits from the shared physics world model. The more platforms that run AIOS, the better every platform gets at learning new skills on the first attempt.</p>
+    </div>
+    <div class="l6-features">
+      <div class="l6-feature">
+        <span class="l6-feature-icon">🌙</span>
+        <div>
+          <h4>Nightly Training Cycle</h4>
+          <p>L5 writes the reward function. L4 runs sim episodes. Better weights deploy at dawn. No human writes a single training script.</p>
+        </div>
+      </div>
+      <div class="l6-feature">
+        <span class="l6-feature-icon">🧠</span>
+        <div>
+          <h4>Episodic Memory Aggregation</h4>
+          <p>Semantically queryable fleet experience. "Find all instances where altitude recovery initiated below 2m." Near-misses get revisited in training more than successes.</p>
+        </div>
+      </div>
+      <div class="l6-feature">
+        <span class="l6-feature-icon">🌍</span>
+        <div>
+          <h4>Physics World Model Library</h4>
+          <p>Pre-trained on 100M+ simulated trajectories. New platforms don't start from zero — AIOS already knows how a 12kg quadruped falls, how actuators near limits behave, what failure looks like 200ms before it happens.</p>
+        </div>
+      </div>
+      <div class="l6-feature">
+        <span class="l6-feature-icon">📊</span>
+        <div>
+          <h4>Operator Dashboard</h4>
+          <p>Cross-layer timeline with millisecond precision. Post-mortem query: "What happened in the 500ms before the gate miss?" Root cause in 2 minutes, not 2 hours.</p>
+        </div>
+      </div>
+      <div class="l6-feature">
+        <span class="l6-feature-icon">👁</span>
+        <div>
+          <h4>ObservationMode</h4>
+          <p>A human demonstrates a technique once. AIOS observes, packages the experience, and trains on it overnight. The drone wakes up having generalized the skill — no reprogramming, no training scripts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTEGRATION STRIP -->
+<div class="integration-strip">
+  <div class="integration-inner">
+    <div class="section-eyebrow">Integrations</div>
+    <h2>Works with what you already have.</h2>
+    <div class="integration-logos">
+      <span class="integration-tag">MAVLink</span>
+      <span class="integration-tag">STANAG 4586</span>
+      <span class="integration-tag">JAUS</span>
+      <span class="integration-tag">Betaflight FC</span>
+      <span class="integration-tag">PX4</span>
+      <span class="integration-tag">ArduPilot</span>
+      <span class="integration-tag">Unitree SDK</span>
+      <span class="integration-tag">Boston Dynamics SDK</span>
+      <span class="integration-tag">DJI SDK</span>
+      <span class="integration-tag">Hailo-10H</span>
+      <span class="integration-tag">Jetson AGX Orin</span>
+      <span class="integration-tag">CAN bus / CiA 402</span>
+      <span class="integration-tag">ROS2</span>
+      <span class="integration-tag">AirSim</span>
+      <span class="integration-tag">OpenVLA</span>
+      <span class="integration-tag">Candle / HuggingFace</span>
+      <span class="integration-tag">YOLOv8</span>
+      <span class="integration-tag">ORB-SLAM3</span>
+      <span class="integration-tag">ExpressLRS</span>
+      <span class="integration-tag">60GHz WiGig</span>
+      <span class="integration-tag">1550nm FSO</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section>
+  <div class="section-eyebrow">Licensing</div>
+  <h2 class="section-title">Priced for the era of<br>physical AI at scale.</h2>
+  <p class="section-body">AIOS is licensed per unit — the same model that took QNX to a $4.4B valuation. L6-as-a-Service generates the recurring revenue that compounds as fleets grow.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-label">OEM Licensing</div>
+      <h3>Per-Unit Royalty</h3>
+      <span class="price">$5–$50</span>
+      <div class="price-note">per unit shipped · volume tiers apply</div>
+      <p>AIOS L1–L5 compiled and licensed for your hardware platform. Your existing certified flight software stays untouched — AIOS adds intelligence above it via the translation driver.</p>
+      <ul class="pricing-features">
+        <li>Full kernel + Arbiter + PCC pipeline</li>
+        <li>Skills runtime + platform driver</li>
+        <li>Translation driver for your hardware API</li>
+        <li>Patent license included</li>
+        <li>Perpetual per-unit license</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-label">Fleet Subscription</div>
+      <h3>AIOS Cloud</h3>
+      <span class="price">SaaS</span>
+      <div class="price-note">recurring · per active node · billed monthly</div>
+      <p>L6-as-a-Service. Nightly training, episodic memory, physics world model access, and the operator dashboard. Every node in your fleet gets smarter every morning.</p>
+      <ul class="pricing-features">
+        <li>Nightly training cycle</li>
+        <li>Episodic memory aggregation</li>
+        <li>Physics world model library access</li>
+        <li>Operator dashboard + post-mortem query</li>
+        <li>Cross-fleet knowledge sharing</li>
+        <li>Model update deployment</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-label">Defense</div>
+      <h3>Program Integration</h3>
+      <span class="price">OTA / SBIR</span>
+      <div class="price-note">Other Transaction Authority · SBIR Phase II</div>
+      <p>AIOS for defense programs of record. Runs alongside existing DO-178C certified flight software via the translation driver. Two independent safety layers — your certified stack unchanged, Arbiter added above it.</p>
+      <ul class="pricing-features">
+        <li>STANAG 4586 / JAUS integration</li>
+        <li>Architectural DoDD 3000.09 compliance</li>
+        <li>1550nm FSO swarm mesh networking</li>
+        <li>EW-resilient denied-environment operation</li>
+        <li>TS/SCI development pathway</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-eyebrow" style="text-align:center">Get Started</div>
+  <h2>The physical AI era<br>needed an OS.</h2>
+  <p>We built it. It is running bare metal on real silicon right now. If you are building something that moves and needs to think, we should talk.</p>
+  <div class="hero-actions">
+    <a href="mailto:hello@aios.ai" class="btn-primary">Contact Us →</a>
+    <a href="development.html" class="btn-secondary">See Development</a>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html" class="nav-logo">AI<span>OS</span></a>
+  <ul class="footer-links">
+    <li><a href="index.html#architecture">Architecture</a></li>
+    <li><a href="product.html">Product</a></li>
+    <li><a href="development.html">Development</a></li>
+    <li><a href="mailto:hello@aios.ai">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 AIOS · Z Holdings LLC</span>
+</footer>
+
+</body>
+</html>
