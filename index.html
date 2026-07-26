@@ -351,83 +351,6 @@
     letter-spacing: 0.08em;
   }
 
-  /* DEFENSE CALLOUT */
-  .defense-section {
-    padding: 80px 48px;
-    background: linear-gradient(135deg, rgba(123,47,255,0.08), rgba(26,111,255,0.05));
-    border-top: 1px solid rgba(123,47,255,0.2);
-    border-bottom: 1px solid rgba(123,47,255,0.2);
-  }
-
-  .defense-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .defense-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--violet);
-    padding: 6px 14px;
-    border: 1px solid rgba(123,47,255,0.3);
-    border-radius: 20px;
-    background: rgba(123,47,255,0.08);
-    margin-bottom: 24px;
-  }
-
-  .defense-inner h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(28px, 3vw, 42px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 20px;
-  }
-
-  .defense-inner > div > p {
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 16px;
-  }
-
-  .defense-specs { display: flex; flex-direction: column; gap: 12px; }
-
-  .defense-spec {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px;
-    border: 1px solid rgba(123,47,255,0.2);
-    border-radius: 4px;
-    background: rgba(123,47,255,0.05);
-  }
-
-  .defense-spec-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
-
-  .defense-spec h4 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .defense-spec p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
-    margin: 0;
-  }
-
   /* BUSINESS MODEL */
   .model-grid {
     display: grid;
@@ -525,11 +448,10 @@
     .hero { padding: 120px 24px 60px; }
     .stats-bar { grid-template-columns: repeat(2, 1fr); }
     .stat-item { padding: 28px 20px; }
-    .two-col, .defense-inner { grid-template-columns: 1fr; gap: 40px; }
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
     .market-grid, .model-grid, .claim-grid { grid-template-columns: 1fr; }
     .arch-layer { grid-template-columns: 60px 1fr; gap: 12px; }
     .arch-layer-desc, .arch-layer-latency { display: none; }
-    .defense-section { padding: 80px 24px; }
     .yc-section { padding: 80px 24px; }
   }
 </style>
@@ -561,7 +483,7 @@
   <div class="hero-content">
     <div class="hero-eyebrow">
       <span class="pulse-dot"></span>
-      Running bare metal · Pi 5 + Hailo-10H · Phase 2 Active
+      Running bare metal · Pi 5 + Hailo-10H · Phase 2 Complete
     </div>
     <h1>The OS that makes<br><em>AI physical.</em></h1>
     <p class="hero-sub">
@@ -709,28 +631,28 @@
       <span class="market-tag">// ACTIVE DEVELOPMENT</span>
     </div>
     <div class="market-card">
+      <span class="market-icon">🐕</span>
+      <h3>Quadruped Robots</h3>
+      <p>Unitree Go2 EDU next demo platform. Open SDK — pure software swap. Same kernel, locomotion skill package loaded.</p>
+      <span class="market-tag">// PRE-SEED — MVP DEMO</span>
+    </div>
+    <div class="market-card">
       <span class="market-icon">🤖</span>
       <h3>Humanoid Robots</h3>
       <p>G1, Optimus, Atlas-class platforms. Same OS, new skill package. Rapid adaptation cycle learns new tasks in under 90 minutes.</p>
-      <span class="market-tag">// OP CHECK F — POST-SEED</span>
+      <span class="market-tag">// POST-SEED</span>
     </div>
     <div class="market-card">
       <span class="market-icon">🏎</span>
       <h3>Autonomous Vehicles</h3>
       <p>Racing and highway. CAN bus driver at L2. Same PCC perception pipeline from the drone demo, different actuators.</p>
-      <span class="market-tag">// OP CHECK G — SERIES A</span>
+      <span class="market-tag">// POST SERIES A</span>
     </div>
     <div class="market-card">
       <span class="market-icon">🦾</span>
       <h3>Industrial Automation</h3>
       <p>Factory arms, AGVs, inspection systems. AIOS as the unified substrate across heterogeneous vendor fleets.</p>
       <span class="market-tag">// PLATFORM LICENSING</span>
-    </div>
-    <div class="market-card">
-      <span class="market-icon">🐕</span>
-      <h3>Quadruped Robots</h3>
-      <p>Unitree Go2 EDU next demo platform. Open SDK — pure software swap. Same kernel, locomotion skill package loaded.</p>
-      <span class="market-tag">// OP CHECK E — POST-SEED</span>
     </div>
     <div class="market-card">
       <span class="market-icon">🛡</span>
@@ -741,52 +663,7 @@
   </div>
 </section>
 
-<!-- DEFENSE -->
-<div class="defense-section" id="defense">
-  <div class="defense-inner">
-    <div>
-      <div class="defense-badge">🔒 Defense Applications</div>
-      <h2>Autonomous swarms that survive EW. By end of 2026.</h2>
-      <p>
-        AIOS's decentralized architecture makes it uniquely suited for denied, degraded, and contested environments. Each node operates fully autonomously when comms are cut. The Arbiter enforces rules of engagement at the kernel level — not as policy, as architecture.
-      </p>
-      <p>
-        Free Space Optical (1550nm) mesh networking provides near-zero RF signature, invisible to standard night vision, with layered fallback to 60GHz WiGig and FHSS RF. Swarm coordination survives total RF jamming.
-      </p>
-      <a href="development.html#defense" class="btn-primary" style="margin-top:12px;">View Development Roadmap →</a>
-    </div>
-    <div class="defense-specs">
-      <div class="defense-spec">
-        <span class="defense-spec-icon">⬡</span>
-        <div>
-          <h4>Arbiter — Architectural ROE</h4>
-          <p>Rules of engagement enforced at L2, below the AI. Cannot be rationalized around by any model. DoDD 3000.09 compliant by design.</p>
-        </div>
-      </div>
-      <div class="defense-spec">
-        <span class="defense-spec-icon">🔦</span>
-        <div>
-          <h4>1550nm FSO Mesh Network</h4>
-          <p>Zero RF signature. Invisible to NVGs. Narrow beam — physically near-impossible to intercept. EW-immune primary link with graceful fallback.</p>
-        </div>
-      </div>
-      <div class="defense-spec">
-        <span class="defense-spec-icon">📡</span>
-        <div>
-          <h4>Denied Environment Autonomy</h4>
-          <p>Each node carries its full COA in cache. Link loss produces zero operational degradation. The swarm does not stop when comms drop.</p>
-        </div>
-      </div>
-      <div class="defense-spec">
-        <span class="defense-spec-icon">🔒</span>
-        <div>
-          <h4>200+ UAS Scalability</h4>
-          <p>Decentralized by design. No single point of failure. Each node is a full AIOS edge compute with peer-to-peer coordination via store-and-forward mesh.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="full-divider"></div>
 
 <!-- BUSINESS MODEL -->
 <section>
@@ -835,7 +712,7 @@
     </div>
     <div class="claim-item">
       <h4>Running on real silicon</h4>
-      <p>Op Check A complete. ARM64 bare metal on Pi 5. Hailo-10H inference at L3. AI-generated weights influencing the kernel scheduler right now.</p>
+      <p>Phase 2 complete. ARM64 bare metal on Pi 5. Hailo-10H inference at L3. AI-generated weights influencing the kernel scheduler right now.</p>
     </div>
     <div class="claim-item">
       <h4>Patent-pending architecture</h4>
@@ -852,7 +729,6 @@
   <ul class="footer-links">
     <li><a href="#architecture">Architecture</a></li>
     <li><a href="#markets">Markets</a></li>
-    <li><a href="#defense">Defense</a></li>
     <li><a href="product.html">Product</a></li>
     <li><a href="development.html">Development</a></li>
     <li><a href="mailto:chris@chris.vet">Contact</a></li>

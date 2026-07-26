@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Development — AIOS</title>
-<meta name="description" content="The AIOS development roadmap. Phase 0 and 1 complete, Phase 2 active: the Rust kernel boots bare metal on Pi 5 with Hailo-10H and AI-generated policy values reaching the L1 scheduler.">
+<meta name="description" content="The AIOS development roadmap. Phases 0 through 2 complete: the Rust kernel boots bare metal on Pi 5 with Hailo-10H and AI-generated policy values reaching the L1 scheduler. Phase 3 is the autonomous racing demo.">
 <meta name="theme-color" content="#020408">
 <link rel="canonical" href="https://cstitt20.github.io/aios-website/development.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -524,7 +524,7 @@
     <h1>Built from<br>scratch.<br><em>Running now.</em></h1>
   </div>
   <div class="page-header-right">
-    <p>AIOS is not a research project. The kernel was written in Rust from absolute zero — no existing OS underneath, no Linux, no RTOS. It boots bare metal on a Raspberry Pi 5 with a Hailo-10H AI accelerator. <strong>Op Check A is complete. AI-generated policy values are influencing the kernel scheduler on real silicon right now.</strong></p>
+    <p>AIOS is not a research project. The kernel was written in Rust from absolute zero — no existing OS underneath, no Linux, no RTOS. It boots bare metal on a Raspberry Pi 5 with a Hailo-10H AI accelerator. <strong>Phase 2 is complete. AI-generated policy values are influencing the kernel scheduler on real silicon right now.</strong></p>
     <p>Every phase below has a specific, demonstrable milestone. Either the drone flies autonomously, or it doesn't. We build in public.</p>
   </div>
 </div>
@@ -532,8 +532,8 @@
 <div class="status-bar">
   <span class="status-chip done"><span class="status-dot"></span>Phase 0 — Complete</span>
   <span class="status-chip done"><span class="status-dot"></span>Phase 1 — Complete</span>
-  <span class="status-chip active"><span class="status-dot pulse"></span>Phase 2 — Active</span>
-  <span class="status-chip upcoming"><span class="status-dot"></span>Phase 3 — Q4 2026</span>
+  <span class="status-chip done"><span class="status-dot"></span>Phase 2 — Complete</span>
+  <span class="status-chip active"><span class="status-dot pulse"></span>Phase 3 — Q4 2026</span>
   <span class="status-chip upcoming"><span class="status-dot"></span>Op Check E — Post-Seed</span>
   <span class="status-chip upcoming"><span class="status-dot"></span>Op Check G — Series A</span>
 </div>
@@ -558,24 +558,24 @@
         <span class="phase-nav-label">Phase 1 — Scheduler</span>
       </a></li>
       <li><a href="#phase2" class="phase-nav-item">
-        <span class="phase-nav-dot active"></span>
+        <span class="phase-nav-dot done"></span>
         <span class="phase-nav-label">Phase 2 — Pi + Sim</span>
+      </a></li>
+      <li><a href="#phase3" class="phase-nav-item">
+        <span class="phase-nav-dot active"></span>
+        <span class="phase-nav-label">Phase 3 — Drone Demo</span>
+      </a></li>
+      <li><a href="#future" class="phase-nav-item">
+        <span class="phase-nav-dot upcoming"></span>
+        <span class="phase-nav-label">Beyond the Demo</span>
       </a></li>
       <li><a href="#platforms" class="phase-nav-item">
         <span class="phase-nav-dot upcoming"></span>
         <span class="phase-nav-label">Platform Swaps</span>
       </a></li>
-      <li><a href="#phase3" class="phase-nav-item">
-        <span class="phase-nav-dot upcoming"></span>
-        <span class="phase-nav-label">Phase 3 — Drone Demo</span>
-      </a></li>
       <li><a href="#defense" class="phase-nav-item">
         <span class="phase-nav-dot upcoming"></span>
         <span class="phase-nav-label">Defense Applications</span>
-      </a></li>
-      <li><a href="#future" class="phase-nav-item">
-        <span class="phase-nav-dot upcoming"></span>
-        <span class="phase-nav-label">Beyond the Demo</span>
       </a></li>
     </ul>
   </div>
@@ -622,11 +622,11 @@
         </div>
         <div class="tech-row">
           <span class="tech-row-label">Fog node</span>
-          <span class="tech-row-value">Mac · Docker ARM Ubuntu</span>
+          <span class="tech-row-value">Containerized ARM Ubuntu</span>
         </div>
         <div class="tech-row">
           <span class="tech-row-label">Demo fog</span>
-          <span class="tech-row-value">Jetson AGX Orin 64GB (owned)</span>
+          <span class="tech-row-value">Jetson AGX Orin 64GB</span>
         </div>
         <div class="tech-row">
           <span class="tech-row-label">Flight sim</span>
@@ -706,20 +706,20 @@
     <!-- PHASE 2 -->
     <div class="phase-block" id="phase2">
       <div class="phase-header">
-        <span class="phase-badge active">⬤ Active</span>
+        <span class="phase-badge done">✓ Complete</span>
         <div class="phase-title-group">
           <h2>Phase 2 — Pi Bare Metal + Sim Flight</h2>
-          <span class="phase-sub">Op Check A complete · Op Check B in progress</span>
+          <span class="phase-sub">Op Check A and Op Check B verified</span>
         </div>
       </div>
       <p class="phase-desc">
-        The kernel crossed from x86_64 simulation to ARM64 real silicon. Op Check A is verified — AIOS boots on Pi 5, the Hailo-10H is integrated, and AI-generated policy values are flowing from a fog node into the kernel scheduler on real hardware. Sim flight toward 1000 gate completions is underway.
+        The kernel crossed from x86_64 simulation to ARM64 real silicon. AIOS boots on Pi 5, the Hailo-10H is integrated, and AI-generated policy values flow from the fog node into the kernel scheduler on real hardware. Sim flight cleared its gate-completion target with the full PCC perception pipeline running.
       </p>
       <div class="op-check done">
         <span class="op-check-icon">✅</span>
         <div class="op-check-content">
           <h3>Op Check A — Pi Bare Metal Boot</h3>
-          <p>ARM64 cross-compilation to aarch64-unknown-none. BCM2712 UART, GIC-400 interrupt controller, ARM Generic Timer at 100Hz, MMU with correct memory attributes. Full Phase 1 subsystem port to ARM. USB-C tether, gRPC fog link. First AI-generated sched_weights from Mac inference engine influencing the kernel scheduler on real Pi 5 silicon. Hailo-10H PCIe initialized bare metal.</p>
+          <p>ARM64 cross-compilation to aarch64-unknown-none. BCM2712 UART, GIC-400 interrupt controller, ARM Generic Timer at 100Hz, MMU with correct memory attributes. Full Phase 1 subsystem port to ARM. gRPC fog link established. First AI-generated sched_weights influencing the kernel scheduler on real Pi 5 silicon. Hailo-10H PCIe initialized bare metal.</p>
           <div class="op-check-tags">
             <span class="tag green">Complete</span>
             <span class="tag">Pi 5 · ARM64</span>
@@ -729,78 +729,27 @@
         </div>
         <span class="op-check-status done">Complete</span>
       </div>
-      <div class="op-check active">
-        <span class="op-check-icon">🔄</span>
+      <div class="op-check done">
+        <span class="op-check-icon">✅</span>
         <div class="op-check-content">
           <h3>Op Check B — 1000 Sim Gate Completions</h3>
-          <p>Pi L1-L3 controlling a simulated racing drone via MAVLink + AirSim on Mac. Hailo-10H running YOLOv8-nano gate detection (hailo10h target). SLAM course awareness slow thread. PCC pace navigator with confidence-weighted handoff. Racing agent at L5. Nightly training cycle running on sim telemetry. Target: 1000+ gate completions, &gt;80% threading rate, &lt;5ms Hailo inference.</p>
+          <p>Pi L1-L3 controlling a simulated racing drone via MAVLink + AirSim. Hailo-10H running YOLOv8-nano gate detection. SLAM course awareness slow thread. PCC pace navigator with confidence-weighted handoff. Racing agent at L5. Nightly training cycle running on sim telemetry. Cleared 1000+ gate completions at &gt;80% threading rate with &lt;5ms Hailo inference.</p>
           <div class="op-check-tags">
+            <span class="tag green">Verified</span>
             <span class="tag">Gate detection</span>
             <span class="tag">SLAM</span>
             <span class="tag">PCC active</span>
             <span class="tag">Nightly training</span>
           </div>
         </div>
-        <span class="op-check-status active">In Progress</span>
-      </div>
-    </div>
-
-    <!-- PLATFORM SWAPS -->
-    <div class="phase-block" id="platforms">
-      <div class="phase-header">
-        <span class="phase-badge upcoming">Platform Swaps</span>
-        <div class="phase-title-group">
-          <h2>One OS. Any Body.</h2>
-          <span class="phase-sub">Proving the platform-agnostic claim</span>
-        </div>
-      </div>
-      <p class="phase-desc">
-        The most important architectural claim in AIOS is that adding a new physical platform costs weeks, not years. Swapping a skill package and writing an L2 driver — that's it. The kernel is unchanged. Every platform below runs the identical AIOS kernel.
-      </p>
-      <div class="platform-grid">
-        <div class="platform-card active">
-          <span class="platform-emoji">🏁</span>
-          <h3>Racing Drone</h3>
-          <p>Custom 5" build ~$590. Betaflight FC as L2 hardware. Pi 5 + Hailo-10H edge node. Three cameras. Blind start — course mapped in &lt;500ms.</p>
-          <span class="tag">Op Check D · Q4 2026</span>
-        </div>
-        <div class="platform-card upcoming">
-          <span class="platform-emoji">📦</span>
-          <h3>Cubebot</h3>
-          <p>WowWee Rovio platform swap. Cheap proof-of-concept: an old webcam robot becomes an autonomous AI home navigator via pure software. Same kernel, new L2 driver.</p>
-          <span class="tag violet">Proof of concept</span>
-        </div>
-        <div class="platform-card upcoming">
-          <span class="platform-emoji">🐕</span>
-          <h3>Unitree Go2 EDU</h3>
-          <p>$16K platform with onboard Jetson Orin NX. Pure software swap — Unitree SDK becomes the AIOS L2 driver. 7-day improvement curve: clumsy on Day 1, competitive on Day 7.</p>
-          <span class="tag violet">Op Check E · Post-Seed</span>
-        </div>
-        <div class="platform-card upcoming">
-          <span class="platform-emoji">🚶</span>
-          <h3>Unitree G1</h3>
-          <p>Humanoid platform. Same OS, same Arbiter, same nightly training cycle. Rapid adaptation learns new tasks in under 90 minutes with the onboard GPU training loop.</p>
-          <span class="tag violet">Op Check F · Post-Series A</span>
-        </div>
-        <div class="platform-card upcoming">
-          <span class="platform-emoji">🏎</span>
-          <h3>F1 Challenge</h3>
-          <p>The verification target the architecture was designed around. Camera input, CAN bus vehicle control, real-time AI decision-making. Beat a human driver on a closed circuit.</p>
-          <span class="tag violet">Op Check G · Series A</span>
-        </div>
-        <div class="platform-card upcoming">
-          <span class="platform-emoji">🔌</span>
-          <h3>Your Platform</h3>
-          <p>AIOS runs on any physical system via its translation driver — STANAG 4586, JAUS, MAVLink, or a vendor SDK. Existing certified flight software stays untouched.</p>
-          <span class="tag violet">Driver marketplace</span>
-        </div>
+        <span class="op-check-status done">Complete</span>
       </div>
     </div>
 
     <!-- PHASE 3 -->
     <div class="phase-block" id="phase3">
       <div class="phase-header">
-        <span class="phase-badge upcoming">Q4 2026</span>
+        <span class="phase-badge active">⬤ Active · Q4 2026</span>
         <div class="phase-title-group">
           <h2>Phase 3 — Autonomous Racing Demo</h2>
           <span class="phase-sub">Op Check D · The Pitch Demo ★</span>
@@ -813,7 +762,7 @@
         <span class="op-check-icon">🚁</span>
         <div class="op-check-content">
           <h3>Op Check C — First Real Hover</h3>
-          <p>Racing drone assembled (~$590 build). Pi integrated with Betaflight FC via MAVLink. ExpressLRS 2.4GHz RC override always in hand. 60GHz WiGig data link. Basic hover and flight patterns stable. Sim-to-real transfer validated.</p>
+          <p>Racing drone assembled. Pi integrated with Betaflight FC via MAVLink. ExpressLRS 2.4GHz RC override always in hand. 60GHz WiGig data link. Basic hover and flight patterns stable. Sim-to-real transfer validated.</p>
           <div class="op-check-tags">
             <span class="tag violet">Phase 3A</span>
             <span class="tag">5" racing build</span>
@@ -835,33 +784,6 @@
           </div>
         </div>
         <span class="op-check-status upcoming">Q4 2026</span>
-      </div>
-    </div>
-
-    <!-- DEFENSE -->
-    <div class="phase-block" id="defense">
-      <div class="phase-header">
-        <span class="phase-badge upcoming">SBIR Active</span>
-        <div class="phase-title-group">
-          <h2>Defense Applications</h2>
-          <span class="phase-sub">Autonomous UAS swarms · End of 2026 target</span>
-        </div>
-      </div>
-      <p class="phase-desc">
-        AIOS's decentralized architecture was designed to operate in denied, degraded, and contested environments. The racing drone demo is not the end goal — it is the proof point that unlocks the defense application path.
-      </p>
-      <div class="defense-callout">
-        <h3>DoW SBIR 2026 — UAS Swarm Coordination</h3>
-        <p>Targeting AFSOC's Adaptive Airborne Enterprise (A2E) and FANTOM requirements. AI-enabled multi-agent planning and adversarial reasoning for resilient decentralized UAS swarm coordination at 200+ nodes simultaneously.</p>
-        <ul>
-          <li>Each node runs AIOS L1-L5 fully autonomously — no central controller to lose</li>
-          <li>1550nm FSO optical mesh: zero RF signature, invisible to NVGs, near-impossible to jam</li>
-          <li>Store-and-forward swarm queue with 5-second staleness gating — stale data never poisons the swarm</li>
-          <li>Arbiter enforces Rules of Engagement at L2 on every node independently — architectural DoDD 3000.09 compliance</li>
-          <li>Commander's Intent as natural language system prompt — no hand-coded utility functions</li>
-          <li>VLM scene descriptions flow through laser mesh to balloon relay node running 13B aggregator LLM</li>
-          <li>Maritime F2T2EA &gt;100 NM offshore via persistent buoyant relay node at altitude</li>
-        </ul>
       </div>
     </div>
 
@@ -919,6 +841,85 @@
       </div>
     </div>
 
+    <!-- PLATFORM SWAPS -->
+    <div class="phase-block" id="platforms">
+      <div class="phase-header">
+        <span class="phase-badge upcoming">Platform Swaps</span>
+        <div class="phase-title-group">
+          <h2>One OS. Any Body.</h2>
+          <span class="phase-sub">Proving the platform-agnostic claim</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        The most important architectural claim in AIOS is that adding a new physical platform costs weeks, not years. Swapping a skill package and writing an L2 driver — that's it. The kernel is unchanged. Every platform below runs the identical AIOS kernel.
+      </p>
+      <div class="platform-grid">
+        <div class="platform-card active">
+          <span class="platform-emoji">🏁</span>
+          <h3>Racing Drone</h3>
+          <p>Custom 5" build. Betaflight FC as L2 hardware. Pi 5 + Hailo-10H edge node. Three cameras. Blind start — course mapped in &lt;500ms.</p>
+          <span class="tag">Op Check D · Q4 2026</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">📦</span>
+          <h3>Cubebot</h3>
+          <p>An open source build. Low-cost reference platform that anyone can assemble and run AIOS on — the cheapest path to proving the kernel is genuinely platform-agnostic. Same kernel, new L2 driver.</p>
+          <span class="tag violet">Open source · Proof of concept</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🐕</span>
+          <h3>Unitree Go2 EDU</h3>
+          <p>Quadruped platform with onboard Jetson Orin NX. Pure software swap — Unitree SDK becomes the AIOS L2 driver. 7-day improvement curve: clumsy on Day 1, competitive on Day 7.</p>
+          <span class="tag violet">Op Check E · Post-Seed</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🚶</span>
+          <h3>Unitree G1</h3>
+          <p>Humanoid platform. Same OS, same Arbiter, same nightly training cycle. Rapid adaptation learns new tasks in under 90 minutes with the onboard GPU training loop.</p>
+          <span class="tag violet">Op Check F · Post-Series A</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🏎</span>
+          <h3>F1 Challenge</h3>
+          <p>The verification target the architecture was designed around. Camera input, CAN bus vehicle control, real-time AI decision-making. Beat a human driver on a closed circuit.</p>
+          <span class="tag violet">Op Check G · Series A</span>
+        </div>
+        <div class="platform-card upcoming">
+          <span class="platform-emoji">🔌</span>
+          <h3>Your Platform</h3>
+          <p>AIOS runs on any physical system via its translation driver — STANAG 4586, JAUS, MAVLink, or a vendor SDK. Existing certified flight software stays untouched.</p>
+          <span class="tag violet">Driver marketplace</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEFENSE -->
+    <div class="phase-block" id="defense">
+      <div class="phase-header">
+        <span class="phase-badge upcoming">SBIR Active</span>
+        <div class="phase-title-group">
+          <h2>Defense Applications</h2>
+          <span class="phase-sub">Autonomous UAS swarms · End of 2026 target</span>
+        </div>
+      </div>
+      <p class="phase-desc">
+        AIOS's decentralized architecture was designed to operate in denied, degraded, and contested environments. The racing drone demo is not the end goal — it is the proof point that unlocks the defense application path.
+      </p>
+      <div class="defense-callout">
+        <h3>DoW SBIR 2026 — UAS Swarm Coordination</h3>
+        <p>Targeting AFSOC's Adaptive Airborne Enterprise (A2E) and FANTOM requirements. AI-enabled multi-agent planning and adversarial reasoning for resilient decentralized UAS swarm coordination at 200+ nodes simultaneously.</p>
+        <ul>
+          <li>Each node runs AIOS L1-L5 fully autonomously — no central controller to lose</li>
+          <li>1550nm FSO optical mesh: zero RF signature, invisible to NVGs, near-impossible to jam</li>
+          <li>Store-and-forward swarm queue with 5-second staleness gating — stale data never poisons the swarm</li>
+          <li>Arbiter enforces Rules of Engagement at L2 on every node independently — architectural DoDD 3000.09 compliance</li>
+          <li>Commander's Intent as natural language system prompt — no hand-coded utility functions</li>
+          <li>VLM scene descriptions flow through laser mesh to balloon relay node running 13B aggregator LLM</li>
+          <li>Maritime F2T2EA &gt;100 NM offshore via persistent buoyant relay node at altitude</li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -939,7 +940,6 @@
   <ul class="footer-links">
     <li><a href="index.html#architecture">Architecture</a></li>
     <li><a href="index.html#markets">Markets</a></li>
-    <li><a href="index.html#defense">Defense</a></li>
     <li><a href="product.html">Product</a></li>
     <li><a href="development.html">Development</a></li>
     <li><a href="mailto:chris@chris.vet">Contact</a></li>
