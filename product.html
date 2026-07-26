@@ -737,6 +737,90 @@
 
 <div class="full-divider"></div>
 
+<!-- CAPABILITY MATRIX -->
+<section>
+  <div class="section-eyebrow">Comparison</div>
+  <h2 class="section-title">What AIOS has that<br>nothing else does.</h2>
+  <p class="section-body">Every claim here is architectural — not a software feature that can be patched around, but a structural property of the system design.</p>
+
+  <div class="matrix-scroll">
+    <div class="capability-matrix">
+      <div class="matrix-header">
+        <div class="matrix-header-cell">Capability</div>
+        <div class="matrix-header-cell" style="color:var(--blue)">AIOS</div>
+        <div class="matrix-header-cell">Linux + AI</div>
+        <div class="matrix-header-cell">RTOS + AI</div>
+        <div class="matrix-header-cell">Skydio / BD</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">AI in kernel scheduler</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">Safety enforced below AI</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="partial">Partial</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">Natural language objective</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="partial">App layer</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">Platform swap in days</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗ months</span></div>
+        <div class="matrix-cell"><span class="cross">✗ months</span></div>
+        <div class="matrix-cell"><span class="cross">✗ years</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">Self-improving fleet</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="partial">Manual</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="partial">Single platform</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">Cross-fleet learning</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">EW-resilient swarm (FSO)</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">Deterministic WCET</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="partial">Partial</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell">Bare metal (no OS below)</div>
+        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+        <div class="matrix-cell"><span class="check">✓</span></div>
+        <div class="matrix-cell"><span class="cross">✗</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
 <!-- CORE PRODUCTS -->
 <section>
   <div class="section-eyebrow">What AIOS Ships</div>
@@ -904,90 +988,6 @@
     </div>
   </div>
 </div>
-
-<div class="full-divider"></div>
-
-<!-- CAPABILITY MATRIX -->
-<section>
-  <div class="section-eyebrow">Comparison</div>
-  <h2 class="section-title">What AIOS has that<br>nothing else does.</h2>
-  <p class="section-body">Every claim here is architectural — not a software feature that can be patched around, but a structural property of the system design.</p>
-
-  <div class="matrix-scroll">
-    <div class="capability-matrix">
-      <div class="matrix-header">
-        <div class="matrix-header-cell">Capability</div>
-        <div class="matrix-header-cell" style="color:var(--blue)">AIOS</div>
-        <div class="matrix-header-cell">Linux + AI</div>
-        <div class="matrix-header-cell">RTOS + AI</div>
-        <div class="matrix-header-cell">Skydio / BD</div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">AI in kernel scheduler</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">Safety enforced below AI</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="partial">Partial</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">Natural language objective</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="partial">App layer</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">Platform swap in days</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗ months</span></div>
-        <div class="matrix-cell"><span class="cross">✗ months</span></div>
-        <div class="matrix-cell"><span class="cross">✗ years</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">Self-improving fleet</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="partial">Manual</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="partial">Single platform</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">Cross-fleet learning</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">EW-resilient swarm (FSO)</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">Deterministic WCET</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="partial">Partial</span></div>
-      </div>
-      <div class="matrix-row">
-        <div class="matrix-cell">Bare metal (no OS below)</div>
-        <div class="matrix-cell matrix-aios"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-        <div class="matrix-cell"><span class="check">✓</span></div>
-        <div class="matrix-cell"><span class="cross">✗</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- L6 SERVICE -->
 <div class="l6-section">
